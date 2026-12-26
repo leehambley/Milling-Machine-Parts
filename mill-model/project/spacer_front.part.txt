@@ -1,0 +1,24 @@
+partdown 3
+part "Front spacer plate" {
+  material "Aluminium 5754 (AlMg3)" (density: 2670 kg/m3)
+  color "#b3b9c0"
+  made by saw then machine
+
+  param width = 200 mm in 180..240 mm "Plate width"
+  // Front plate of the stack, which carries the tramming pivot and threads
+  sketch plan on xz(-205 mm) { outline = rect(width, 170 mm, center: [-11 mm, 415 mm], corner: 8 mm) }
+  plate = extrude(plan, 20 mm)
+  // Four long M10 screws through the stack into the adapter, heads sunk
+  sketch screw_plan on xz(-185 mm) { screws = repeat(circle(d: 11 mm), at: grid(center: [-11 mm, 415 mm], count: [2, 2], step: [170 mm, 50 mm])) }
+  stack_holes = cut(screw_plan)
+  sketch head_plan on xz(-185 mm) { heads = repeat(circle(d: 18 mm), at: grid(center: [-11 mm, 415 mm], count: [2, 2], step: [170 mm, 50 mm])) }
+  head_seats = cut(head_plan, depth: 11 mm)
+  // M10 threads for the tramming bolts, outside the spindle housing
+  sketch tap_plan on xz(-185 mm) { taps = repeat(circle(d: 8.5 mm), at: grid(center: [-11 mm, 415 mm], count: [2, 2], step: [170 mm, 120 mm])) }
+  tram_taps = cut(tap_plan)
+  // Hole for the pivot pin, on the centre of the round face
+  sketch pivot_plan on xz(-185 mm) { pin = circle(d: 20 mm, center: [-11 mm, 415 mm]) }
+  pivot_hole = cut(pivot_plan, depth: 12 mm)
+  frame next = place(origin: [0, -20 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

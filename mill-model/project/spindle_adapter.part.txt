@@ -19,11 +19,8 @@ part "Spindle adapter plate" {
   carriage_holes = cut(bolt_plan)
   sketch head_plan on xz(-205 mm) { heads = repeat(circle(d: 20 mm), at: [[-11 mm - k, 415 mm - k], [-11 mm + k, 415 mm - k], [-11 mm - k, 415 mm + k], [-11 mm + k, 415 mm + k]]) }
   head_seats = cut(head_plan, depth: 13 mm)
-  // M10 threads for the tramming bolts, outside the spindle housing
-  sketch tap_plan on xz(-205 mm) { taps = repeat(circle(d: 8.5 mm), at: grid(center: [-11 mm, 415 mm], count: [2, 2], step: [170 mm, 120 mm])) }
-  tram_taps = cut(tap_plan)
-  // Hole for the pivot pin, on the centre of the round face
-  sketch pivot_plan on xz(-205 mm) { pin = circle(d: 20 mm, center: [-11 mm, 415 mm]) }
-  pivot_hole = cut(pivot_plan, depth: 12 mm)
+  // M10 threads for the four screws that clamp the spacer plates
+  sketch tap_plan on xz(-205 mm) { taps = repeat(circle(d: 8.5 mm), at: grid(center: [-11 mm, 415 mm], count: [2, 2], step: [170 mm, 50 mm])) }
+  stack_taps = cut(tap_plan)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

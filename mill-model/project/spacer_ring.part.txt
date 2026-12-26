@@ -1,0 +1,16 @@
+partdown 3
+part "Spindle spacer plate" {
+  material "Aluminium 5754 (AlMg3)" (density: 2670 kg/m3)
+  color "#aab0b7"
+  made by saw then machine
+
+  param width = 200 mm in 180..240 mm "Plate width"
+  // Spacer plate with an open middle, to save weight and clear the carriage bolts
+  sketch plan on xz(-205 mm) { outline = rect(width, 170 mm, center: [-11 mm, 415 mm], corner: 8 mm) - rect(110 mm, 110 mm, center: [-11 mm, 415 mm], corner: 8 mm) }
+  plate = extrude(plan, 20 mm)
+  // Clearance for the four long M10 screws through the stack
+  sketch screw_plan on xz(-185 mm) { screws = repeat(circle(d: 11 mm), at: grid(center: [-11 mm, 415 mm], count: [2, 2], step: [170 mm, 50 mm])) }
+  stack_holes = cut(screw_plan)
+  frame next = place(origin: [0, -20 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
