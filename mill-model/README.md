@@ -57,10 +57,11 @@ Differences from the FreeCAD parts:
 ## Limit sensors
 
 The motor plates hold a hall sensor each, in place of the sheet-metal bracket. Each
-sensor faces a 10 x 3 mm magnet glued to the saddle.
+sensor faces a 10 x 3 mm magnet, on the saddle for Y and on a post for X.
 
-- **X:** on a tube screwed to the plate, reaching in under the table. With a 10 mm sensing
-  range it trips at about X = +140 mm, before the motor meets the column foot.
+- **X:** in a lug on the plate, facing a magnet on a 20 mm post on the saddle. It trips at
+  about X = +208 mm. The post length (`length` in `project/magnet_post.part.txt`) sets this.
+  It does not protect against the column foot clash below.
 - **Y:** in a lug on the plate, facing the saddle front. It trips at about Y = -95 mm.
 
 The sensors are NJK-5002C: 12 x 32 mm body, 0 to 10 mm range, 5 to 30 V DC, NPN, normally

@@ -1,0 +1,16 @@
+partdown 3
+part "X magnet post" {
+  material "PETG"
+  color "#2f6f9f"
+  made by print
+
+  // why: its length sets where the X sensor trips; 20 mm trips at about X +208 mm
+  param length = 20 mm in 8..120 mm "Post length"
+  sketch plan on xy { post = circle(d: 18 mm) }
+  post = extrude(plan, length)
+  // Pocket for the 10 x 3 mm magnet, flush with the end
+  sketch pocket_plan on xy(length) { pocket = circle(d: 10.2 mm) }
+  magnet_pocket = cut(pocket_plan, depth: 3 mm)
+  frame magnet = place(origin: [0, 0, length - 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
