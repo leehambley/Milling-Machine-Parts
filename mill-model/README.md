@@ -35,21 +35,21 @@ before making a part to fit it. The source marks these axis travels as guesses:
 
 ## Spindle mount (first pass)
 
-The gear head is gone. A stack of aluminium plates hangs the ATC spindle off the Z carriage:
+The gear head is gone. A solid aluminium block and a plate hang the ATC spindle off the Z carriage:
 
-- **Adapter plate** (200 x 170 mm, 28 mm thick with its round face): carries the
-  round tramming face from the photo-based model (156 mm across, 8 mm thick). The original
-  leaves with the gear head casting.
-- **Three spacer plates** (200 x 170 x 20 mm, all the same): bring the spindle 60 mm forward.
-  Side notches leave room for a spanner on the tramming bolts.
-- **Spindle plate** (200 x 253 x 20 mm): four M10 x 100 screws beside the spindle housing go
-  through it and the spacers into the adapter.
+- **Spindle block** (200 x 170 mm, 88 mm deep with its round face): carries the round tramming
+  face from the photo-based model (156 mm across, 8 mm thick). The original leaves with the gear
+  head casting. Side notches, 30 mm deep, leave room for a spanner on the tramming bolts.
+- **Spindle plate** (200 x 253 x 20 mm): held to the block by four M10 x 45 screws beside the
+  spindle housing.
+
+`block_depth` in `project/main.asm.txt` sets how far forward the spindle sits. The bolts follow.
 
 To tram left to right, loosen the two M12 bolts at 3 and 9 o'clock and turn the whole mount on
 the round face, about 3 degrees each way.
 
 Guesses to measure before cutting: the round face (156 mm across, centred at X = -11 mm,
-Z = 415 mm), the tramming bolts (M12, 125 mm apart) and the spindle's own bolt pattern (four
+Z = 415 mm), the tramming bolts (M12, 125 mm apart, with 58 mm of block to go through) and the spindle's own bolt pattern (four
 M8, 100 x 200 mm). The drive and valves, which sat on the gear head, are shown on the side of
 the column as a placeholder.
 

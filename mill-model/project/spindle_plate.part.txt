@@ -8,7 +8,7 @@ part "Spindle plate" {
   // Plate behind the spindle housing
   sketch plan on xz(-205 mm) { outline = rect(width, 253 mm, center: [-11 mm, 433.5 mm], corner: 8 mm) }
   plate = extrude(plan, 20 mm)
-  // Four M10 screws beside the housing, through the spacers into the adapter
+  // Four M10 screws beside the housing, into the spindle block
   sketch clamp_plan on xz(-185 mm) { screws = repeat(circle(d: 11 mm), at: grid(center: [-11 mm, 415 mm], count: [2, 2], step: [170 mm, 120 mm])) }
   clamp_holes = cut(clamp_plan)
   // rough: four M8 screws into the back of the housing; the real hole pattern is not measured

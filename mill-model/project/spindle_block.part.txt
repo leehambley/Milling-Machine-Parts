@@ -1,0 +1,30 @@
+partdown 3
+part "Spindle block" {
+  material "Aluminium 6082 (AlMgSi1)" (density: 2700 kg/m3)
+  color "#b9bec4"
+  made by saw then machine
+  or made by turn then machine
+
+  // rough: face size comes from photos and the bolt spacing is a guess; measure the carriage first
+  param depth = 80 mm in 50..130 mm "Block depth, sets how far forward the spindle sits"
+  param face_d = 156 mm in 120..200 mm "Round face diameter"
+  param spacing = 125 mm in 80..140 mm "Distance between the two tramming bolts"
+  param width = 200 mm in 190..240 mm "Block width"
+  let front = depth - 222 mm
+  // Round tramming face, as in the photo-based model: 156 mm across, 8 mm thick, on the carriage
+  sketch face_plan on xz(-230 mm) { face = circle(d: face_d, center: [-11 mm, 415 mm]) }
+  round_face = extrude(face_plan, 8 mm)
+  sketch plan on xz(-222 mm) { outline = rect(width, 170 mm, center: [-11 mm, 415 mm], corner: 8 mm) }
+  block = extrude(plan, depth)
+  // why: notches at both sides leave room for a spanner; long bolts keep them only 30 mm deep
+  sketch notch_plan on xz(front) { notches = repeat(rect(80 mm, 70 mm, corner: 6 mm), at: [[-93 mm, 415 mm], [71 mm, 415 mm]]) }
+  notch_cut = cut(notch_plan, depth: 30 mm)
+  // why: 20 mm holes round 12 mm bolts let the round face turn about 3 degrees each way, to tram
+  sketch bolt_plan on xz(front) { bolts = repeat(circle(d: 20 mm), at: [[-11 mm - spacing / 2, 415 mm], [-11 mm + spacing / 2, 415 mm]]) }
+  tram_holes = cut(bolt_plan)
+  // M10 threads for the four screws that hold the spindle plate
+  sketch tap_plan on xz(front) { taps = repeat(circle(d: 8.5 mm), at: grid(center: [-11 mm, 415 mm], count: [2, 2], step: [170 mm, 120 mm])) }
+  plate_taps = cut(tap_plan, depth: 32 mm)
+  frame next = place(origin: [0, 17 mm - depth, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

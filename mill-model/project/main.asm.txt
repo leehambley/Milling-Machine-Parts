@@ -2,6 +2,7 @@ partdown 3
 assembly "Mill base and table" {
   param x_belt = 450 mm in 350..600 mm "X belt length"
   param y_belt = 525 mm in 350..600 mm "Y belt length"
+  param block_depth = 80 mm in 50..130 mm "Spindle block depth"
   use stand = part("stand.part")
   use bed = part("bed.part")
   use column = part("column.part")
@@ -34,12 +35,9 @@ assembly "Mill base and table" {
   use chain = part("drag_chain.part")
   use carriage = part("carriage.part")
   use zdrive = part("z_drive.part")
-  use adapter = part("spindle_adapter.part")
-  use spacer_a = part("spacer_ring.part")
-  use spacer_b = part("spacer_ring.part")
-  use spacer_c = part("spacer_ring.part")
+  use sblock = part("spindle_block.part", depth: block_depth)
   use splate = part("spindle_plate.part")
-  use trambolts = part("tram_bolt.part")
+  use trambolts = part("tram_bolt.part", depth: block_depth)
   use vfd = part("vfd.part")
   use valves = part("valves.part")
   use mount = part("atc_mount.part")
@@ -93,15 +91,12 @@ assembly "Mill base and table" {
   // why: Z slide; carriage, plates and spindle move together. Travel is guessed
   frame z_way = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   joint z_slide = prismatic(z_way, carriage.z_way, limit: -90..200 mm, at: 0 mm, same_way: true)
-  // Gear head removed: the spindle hangs on plates, off the carriage's round tramming face
-  // why: 60 mm of spacers puts the spindle near the middle of the table over the Y travel
-  joint adapter_on = fixed(carriage.base, adapter.base, same_way: true)
-  joint spacer_a_on = fixed(adapter.next, spacer_a.base, same_way: true)
-  joint spacer_b_on = fixed(spacer_a.next, spacer_b.base, same_way: true)
-  joint spacer_c_on = fixed(spacer_b.next, spacer_c.base, same_way: true)
-  // why: the adapter turns on the round face to tram; two bolts at 3 and 9 o'clock lock it
+  // Gear head removed: the spindle hangs on a solid block, off the carriage's round tramming face
+  // why: an 80 mm deep block puts the spindle near the middle of the table over the Y travel
+  joint sblock_on = fixed(carriage.base, sblock.base, same_way: true)
+  // why: the block turns on the round face to tram; two bolts at 3 and 9 o'clock lock it
   joint trambolts_on = fixed(carriage.base, trambolts.base, same_way: true)
-  joint splate_on = fixed(spacer_c.next, splate.base, same_way: true)
+  joint splate_on = fixed(sblock.next, splate.base, same_way: true)
   // rough: the drive and valves sat on the gear head; shown on the side of the column for now
   frame drive_spot = place(origin: [1 mm, 206 mm, 150 mm], z: [0, 0, 1], x: [1, 0, 0])
   joint vfd_on = fixed(drive_spot, vfd.base, same_way: true)
