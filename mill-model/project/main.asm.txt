@@ -29,9 +29,6 @@ assembly "Mill base and table" {
   use ycover = part("belt_cover.part", belt: y_belt)
   use xsensor = part("sensor.part", nut_a: 15 mm, nut_b: 25 mm)
   use ysensor = part("sensor.part", nut_a: 15 mm, nut_b: 25 mm)
-  use xmagnet_post = part("magnet_post.part")
-  use xmagnet = part("magnet.part")
-  use ymagnet = part("magnet.part")
   use vise = part("vise.part")
   use clamp_l = part("clamp.part")
   use clamp_r = part("clamp.part", x: 82 mm)
@@ -62,12 +59,9 @@ assembly "Mill base and table" {
   joint x_slide = prismatic(saddle.x_way, table.x_way, limit: -200..200 mm, at: 0 mm, same_way: true)
   joint ruler_on = fixed(table.base, ruler.base, same_way: true)
   joint xscrew_on = fixed(table.base, xscrew.base, same_way: true)
-  // Limit sensors ride on the motor plates, and their magnets on the saddle
+  // Limit sensors ride on the motor plates and read the iron saddle directly
   joint xsensor_on = fixed(xplate.sensor, xsensor.base, same_way: true)
   joint ysensor_on = fixed(yplate.sensor, ysensor.base, same_way: true)
-  joint xmagnet_on = fixed(xmagnet_post.magnet, xmagnet.base, same_way: true)
-  joint xmagnet_post_on = fixed(saddle.x_magnet, xmagnet_post.base, same_way: true)
-  joint ymagnet_on = fixed(saddle.y_magnet, ymagnet.base, same_way: true)
   joint vise_on = fixed(table.base, vise.base, same_way: true)
   joint clamp_l_on = fixed(table.base, clamp_l.base, same_way: true)
   joint clamp_r_on = fixed(table.base, clamp_r.base, same_way: true)

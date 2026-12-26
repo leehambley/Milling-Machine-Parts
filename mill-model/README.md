@@ -56,17 +56,22 @@ Differences from the FreeCAD parts:
 
 ## Limit sensors
 
-The motor plates hold a hall sensor each, in place of the sheet-metal bracket. Each
-sensor faces a 10 x 3 mm magnet, on the saddle for Y and on a post for X.
+The motor plates hold a sensor each, in place of the sheet-metal bracket. The sensors read
+the cast iron saddle directly, with no magnets. The gap closes to zero at these positions,
+and each sensor trips a few millimetres earlier, depending on its real range on iron:
 
-- **X:** in a lug on the plate, facing a magnet on a 20 mm post on the saddle. It trips at
-  about X = +208 mm. The post length (`length` in `project/magnet_post.part.txt`) sets this.
-  It does not protect against the column foot clash below.
-- **Y:** in a lug on the plate, facing the saddle front. It trips at about Y = -95 mm.
+| | Sensor tip meets the saddle at | Modelled end of travel |
+| --- | --- | --- |
+| X | +238 mm | +200 mm |
+| Y | -108 mm | -100 mm |
 
-The sensors are NJK-5002C: 12 x 32 mm body, 0 to 10 mm range, 5 to 30 V DC, NPN, normally
-open, 110 cm cable. The magnet size is a guess. Check which face of the magnet trips the
-sensor before gluing it. There is one sensor per axis, so the other end of each travel has none.
+So neither may trip within the modelled travel, which is a guess. Measure the range on
+iron and the real travel, then set the tips to suit. The X sensor does not protect against
+the column foot clash below.
+
+The sensors are NJK-5002C: 12 x 32 mm body, 5 to 30 V DC, NPN, normally open, 110 cm cable.
+The listing gives a 0 to 10 mm range for magnetic material. There is one sensor per axis,
+so the other end of each travel has none.
 
 Known limits:
 

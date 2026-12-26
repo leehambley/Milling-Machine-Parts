@@ -1,10 +1,10 @@
 partdown 3
-part "NJK-5002C hall sensor" {
+part "NJK-5002C limit sensor" {
   material "Sensor assembly" (density: 5000 kg/m3)
   color "#c9a23a"
   bought
 
-  // Body size from the listing: 12 x 32 mm, 0 to 10 mm range, NPN, normally open
+  // Body size from the listing: 12 x 32 mm, NPN, normally open. It trips on bare cast iron
   param length = 32 mm in 30..60 mm "Body length"
   param nut_a = 14 mm in 5..60 mm "First nut behind the tip"
   param nut_b = 14 mm in 5..60 mm "Second nut behind the tip"

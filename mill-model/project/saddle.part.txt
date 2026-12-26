@@ -23,8 +23,5 @@ part "Saddle" {
   front_holes = cut(holes_plan, depth: 10 mm, both: true)
   frame y_way = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
   frame x_way = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
-  // Magnet spots on the left and front faces, facing the limit sensors
-  frame x_magnet = place(origin: [x0, 22 mm, -85 mm], z: [-1, 0, 0], x: [0, 1, 0])
-  frame y_magnet = place(origin: [-21.5 mm, 0, -89 mm], z: [0, -1, 0], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }
