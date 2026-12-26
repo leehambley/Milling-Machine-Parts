@@ -9,6 +9,9 @@ part "Z carriage" {
   // Saddle on the column way, hollow behind for the way and bellows
   sketch plan on xy { outline = polygon([[-93 mm, 230 mm], [71 mm, 230 mm], [71 mm, 281.5 mm], [46 mm, 281.5 mm], [46 mm, 248 mm], [-68 mm, 248 mm], [-68 mm, 281.5 mm], [-93 mm, 281.5 mm]]) }
   saddle_body = extrude(plan, height, from: 268 mm)
+  // rough: holes for the two tramming bolts at 3 and 9 o'clock
+  sketch bolt_plan on xz(-230 mm) { holes = repeat(circle(d: 12 mm), at: [[-73.5 mm, 415 mm], [51.5 mm, 415 mm]]) }
+  bolt_holes = cut(bolt_plan)
   frame z_way = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

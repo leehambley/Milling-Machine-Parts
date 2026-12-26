@@ -1,0 +1,18 @@
+partdown 3
+part "Tramming bolts" {
+  material "1018 steel"
+  color "#6f757b"
+  bought
+
+  // rough: two M12 studs at 3 and 9 o'clock; size and spacing are guesses until measured
+  param spacing = 125 mm in 80..180 mm "Distance between the two tramming bolts"
+  let l = -11 mm - spacing / 2
+  let r = -11 mm + spacing / 2
+  sketch stud_plan on xz(-248 mm) { studs = repeat(circle(d: 12 mm), at: [[l, 415 mm], [r, 415 mm]]) }
+  studs = extrude(stud_plan, 62 mm)
+  sketch washer_plan on xz(-202 mm) { washers = repeat(circle(d: 24 mm), at: [[l, 415 mm], [r, 415 mm]]) }
+  washers = extrude(washer_plan, 2.5 mm)
+  sketch nut_plan on xz(-199.5 mm) { nuts = repeat(ngon(6, across: 19 mm), at: [[l, 415 mm], [r, 415 mm]]) }
+  nuts = extrude(nut_plan, 10 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -37,9 +37,9 @@ assembly "Mill base and table" {
   use adapter = part("spindle_adapter.part")
   use spacer_a = part("spacer_ring.part")
   use spacer_b = part("spacer_ring.part")
-  use spacer_c = part("spacer_front.part")
+  use spacer_c = part("spacer_ring.part")
   use splate = part("spindle_plate.part")
-  use pivot = part("spindle_pivot.part")
+  use trambolts = part("tram_bolt.part")
   use vfd = part("vfd.part")
   use valves = part("valves.part")
   use mount = part("atc_mount.part")
@@ -99,7 +99,8 @@ assembly "Mill base and table" {
   joint spacer_a_on = fixed(adapter.next, spacer_a.base, same_way: true)
   joint spacer_b_on = fixed(spacer_a.next, spacer_b.base, same_way: true)
   joint spacer_c_on = fixed(spacer_b.next, spacer_c.base, same_way: true)
-  joint pivot_on = fixed(spacer_c.next, pivot.base, same_way: true)
+  // why: the adapter turns on the round face to tram; two bolts at 3 and 9 o'clock lock it
+  joint trambolts_on = fixed(carriage.base, trambolts.base, same_way: true)
   joint splate_on = fixed(spacer_c.next, splate.base, same_way: true)
   // rough: the drive and valves sat on the gear head; shown on the side of the column for now
   frame drive_spot = place(origin: [1 mm, 206 mm, 150 mm], z: [0, 0, 1], x: [1, 0, 0])

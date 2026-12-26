@@ -40,15 +40,18 @@ The gear head is gone. A stack of aluminium plates hangs the ATC spindle off the
 - **Adapter plate** (200 x 170 mm, 28 mm thick with its round face): carries the
   round tramming face from the photo-based model (156 mm across, 8 mm thick). The original
   leaves with the gear head casting.
-- **Three spacer plates** (200 x 170 x 20 mm each, two with an open middle): bring the spindle
-  60 mm forward. Four long M10 screws clamp the stack to the adapter.
-- **Spindle plate** (200 x 253 x 20 mm): turns about 3 degrees each way on a 20 mm pivot pin
-  and clamps with four M10 bolts beside the spindle housing, to tram it left to right.
+- **Three spacer plates** (200 x 170 x 20 mm, all the same): bring the spindle 60 mm forward.
+  Side notches leave room for a spanner on the tramming bolts.
+- **Spindle plate** (200 x 253 x 20 mm): four M10 x 100 screws beside the spindle housing go
+  through it and the spacers into the adapter.
+
+To tram left to right, loosen the two M12 bolts at 3 and 9 o'clock and turn the whole mount on
+the round face, about 3 degrees each way.
 
 Guesses to measure before cutting: the round face (156 mm across, centred at X = -11 mm,
-Z = 415 mm), the carriage bolts (four M12 on a 125 mm circle) and the spindle's own bolt
-pattern (four M8, 100 x 200 mm). The drive and valves, which sat on the gear head, are shown
-on the side of the column as a placeholder.
+Z = 415 mm), the tramming bolts (M12, 125 mm apart) and the spindle's own bolt pattern (four
+M8, 100 x 200 mm). The drive and valves, which sat on the gear head, are shown on the side of
+the column as a placeholder.
 
 The spindle axis is at Y = 73 mm, 157 mm in front of the carriage face. With the modelled Y
 travel it reaches from 33 mm to 173 mm behind the front edge of the 200 mm deep table.
