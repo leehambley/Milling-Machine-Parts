@@ -1,0 +1,18 @@
+partdown 3
+part "Spindle drive (Folinn BD612)" {
+  material "ABS"
+  color "#c9c8c2"
+  bought
+
+  param width = 175 mm in 140..200 mm "Drive width"
+  // Inverter case on the right side of the head
+  sketch plan on xy { outline = rect(width, 150 mm, center: [80 mm + width / 2, 137 mm], corner: 8 mm) }
+  case_body = extrude(plan, 160 mm, from: 388 mm)
+  // Cooling slots in the front
+  sketch slot_plan on xz(-62 mm) { slots = repeat(rect(62 mm, 6 mm), at: plot(i, from: 0, to: 9, count: 10, at: [125 mm, 405 mm + i * 13 mm])) }
+  vents = cut(slot_plan, depth: 6 mm)
+  // Display panel on the right end
+  sketch panel_plan on yz(80 mm + width) { p = rect(80 mm, 90 mm, center: [125 mm, 468 mm]) }
+  panel = extrude(panel_plan, 3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

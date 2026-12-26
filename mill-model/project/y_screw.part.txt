@@ -1,0 +1,15 @@
+partdown 3
+part "Y ball screw" {
+  material "1018 steel"
+  color "#9c9ea2"
+  bought
+
+  param d = 25 mm in 16..25 mm "Screw diameter"
+  // Screw along the slot in the base
+  sketch plan on xz(127 mm) { rod = circle(d: d, center: [23.5 mm, -129 mm]) }
+  screw = extrude(plan, 387 mm, down: true)
+  // Turned end into the coupling
+  sketch end_plan on xz(127 mm) { journal = circle(d: 14 mm, center: [23.5 mm, -129 mm]) }
+  journal = extrude(end_plan, 60 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

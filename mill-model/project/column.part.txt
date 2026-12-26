@@ -1,0 +1,46 @@
+partdown 3
+part "Column" {
+  material "Grey cast iron" (density: 7200 kg/m3)
+  color "#2f333a"
+  made by cast then machine
+  or made by machine
+
+  param height = 880 mm in 700..1000 mm "Top of column above table top"
+  param width = 170 mm in 150..230 mm "Column width"
+  param depth = 121 mm in 90..160 mm "Column depth"
+  let cx = -89 mm + width / 2
+  // Bolting flange on the rear of the base
+  sketch foot_plan on xy { outline = rect(272 mm, 168 mm, center: [24 mm, 354 mm], corner: 6 mm) }
+  foot = extrude(foot_plan, 50 mm, from: -140 mm)
+  // Upright box, front face toward the table
+  sketch plan on xy { outline = rect(width, depth, center: [cx, 282 mm + depth / 2], corner: 6 mm) }
+  shaft = extrude(plan, height + 90 mm, from: -90 mm)
+  // Dovetail way standing proud of the front face
+  sketch way_plan on xy { rail = polygon([[-67 mm, 267 mm], [45 mm, 267 mm], [35 mm, 283 mm], [-57 mm, 283 mm]]) }
+  way = extrude(way_plan, height + 68 mm, from: -90 mm)
+  // Round topped slot for the Z screw
+  sketch slot_front on xz(-267 mm) { window = rect(46 mm, height - 120 mm, center: [-13 mm, 60 mm + (height - 120 mm) / 2], corner: 22.9 mm) }
+  screw_slot = cut(slot_front, depth: 36 mm)
+  // Z ball screw seen inside the slot
+  sketch screw_plan on xy { s = circle(d: 22 mm, center: [-13 mm, 294 mm]) }
+  screw = extrude(screw_plan, height - 80 mm, from: 40 mm)
+  // Round bearing cover on the top cap
+  sketch cover_plan on xy(height) { c = circle(d: 68 mm, center: [cx, 325 mm]) }
+  bearing_cover = extrude(cover_plan, 48 mm)
+  // Socket head bolts through the foot ledge
+  sketch bolt_plan on xy(-90 mm) { bolts = repeat(circle(d: 18 mm), at: [[-101 mm, 300 mm], [-101 mm, 418 mm], [149 mm, 300 mm], [149 mm, 418 mm]]) - repeat(ngon(6, across: 9 mm), at: [[-101 mm, 300 mm], [-101 mm, 418 mm], [149 mm, 300 mm], [149 mm, 418 mm]]) }
+  bolts = extrude(bolt_plan, 14 mm)
+  // Screw heads seen on the left side
+  sketch side_plan on yz(-89 mm) { screws = repeat(circle(d: 13 mm), at: [[299 mm, 240 mm], [392 mm, 240 mm], [306 mm, 136 mm], [390 mm, 136 mm]]) }
+  side_screws = extrude(side_plan, 8 mm, down: true)
+  // Travel stop bolt on the left side
+  sketch stop_plan on yz(-89 mm) { pin = circle(d: 12 mm, center: [296 mm, 480 mm]) }
+  stop_bolt = extrude(stop_plan, 30 mm, down: true)
+  // Z limit sensor bracket near the top left
+  sketch bracket_plan on xy(790 mm) { tab = rect(32 mm, 30 mm, center: [-104 mm, 305 mm]) }
+  sensor_bracket = extrude(bracket_plan, 5 mm)
+  // Inductive sensor hanging from the bracket
+  sketch sensor_plan on xy(752 mm) { tube = circle(d: 12 mm, center: [-108 mm, 300 mm]) }
+  z_sensor = extrude(sensor_plan, 39 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

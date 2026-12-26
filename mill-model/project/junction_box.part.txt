@@ -1,0 +1,13 @@
+partdown 3
+part "Sensor wiring box" {
+  material "ABS"
+  color "#a9abad"
+  bought
+
+  sketch side on yz(-89 mm) { outline = rect(56 mm, 62 mm, center: [348 mm, 178 mm], corner: 6 mm) }
+  // Open grey box on the column side
+  box = extrude(side, 30 mm, down: true)
+  sketch mouth_plan on yz(-119 mm) { mouth = rect(42 mm, 48 mm, center: [348 mm, 178 mm]) }
+  mouth = cut(mouth_plan, depth: 22 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

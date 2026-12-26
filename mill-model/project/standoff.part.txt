@@ -1,0 +1,26 @@
+partdown 3
+part "Welded motor standoff" {
+  material "6061-T6"
+  color "#c6c8ca"
+  made by saw then drill then weld
+  or made by waterjet then weld
+  or made by machine
+
+  param length = 107 mm in 90..130 mm "Machine face to motor face"
+  param plate = 100 mm in 90..110 mm "Plate size"
+  param rod_d = 14 mm in 10..18 mm "Spacer bar diameter"
+  param rod_r = 61 mm in 56..64 mm "Spacer bar radius from axis"
+  // Bearing block against the machine
+  sketch block_plan on xy { outline = rect(64 mm, 64 mm, corner: 4 mm, turn: 45 deg) - circle(d: 42 mm) }
+  bearing_block = extrude(block_plan, 18 mm)
+  // Inner diamond plate
+  sketch inner_plan on xy(18 mm) { outline = rect(plate, plate, corner: 5 mm, turn: 45 deg) - circle(d: 42 mm) }
+  inner_plate = extrude(inner_plan, 14 mm)
+  // Four round bar spacers
+  sketch rod_plan on xy(32 mm) { rods = spin(circle(d: rod_d, center: [rod_r, 0]), count: 4) }
+  rods = extrude(rod_plan, length - 46 mm)
+  // Outer plate carrying the motor
+  sketch outer_plan on xy(length - 14 mm) { outline = rect(plate, plate, corner: 5 mm, turn: 45 deg) - circle(d: 42 mm) - spin(circle(d: 6 mm, center: [49.2 mm, 0]), count: 4, step: 90 deg) }
+  outer_plate = extrude(outer_plan, 14 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

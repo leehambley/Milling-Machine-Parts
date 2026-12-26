@@ -1,0 +1,15 @@
+partdown 3
+part "Travel stop block" {
+  material "6061-T6"
+  color "#b9bcbf"
+  made by machine
+  or made by saw then drill
+
+  param width = 23 mm in 16..32 mm "Block width"
+  // Block on the saddle front face, bevelled top
+  sketch side on yz(23.5 mm) { outline = polygon([[0 mm, -96 mm], [-17 mm, -96 mm], [-17 mm, -31 mm], [-7 mm, -21 mm], [0 mm, -21 mm]]) }
+  block = extrude(side, width / 2, both: true)
+  // Two counterbored screw holes
+  screws = hole(block.front, at: [[23.5 mm, -64 mm], [23.5 mm, -82 mm]], d: 7 mm, counterbore_d: 12 mm, counterbore_depth: 6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

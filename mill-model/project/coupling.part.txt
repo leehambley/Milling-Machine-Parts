@@ -1,0 +1,15 @@
+partdown 3
+part "Shaft coupling" {
+  material "6061-T6"
+  color "#b4b7bb"
+  bought
+
+  param od = 40 mm in 30..41 mm "Coupling diameter"
+  // Jaw coupling between motor and screw, on the standoff axis
+  sketch plan on xy(40 mm) { ring = circle(d: od) - circle(d: 14 mm) }
+  body = extrude(plan, 48 mm)
+  // Two clamp grooves
+  sketch groove_plan on xz { cuts = repeat(rect(8 mm, 3 mm, center: [od / 2, 0]), at: [[0, 56 mm], [0, 72 mm]]) }
+  grooves = cut(groove_plan, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

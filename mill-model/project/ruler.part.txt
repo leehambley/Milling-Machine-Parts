@@ -1,0 +1,14 @@
+partdown 3
+part "Table scale" {
+  material "1018 steel"
+  color "#e4e4df"
+  bought
+
+  // Stick-on millimetre scale, zero in the middle
+  sketch face on xz { strip = rect(752 mm, 13 mm, center: [0, -13.5 mm]) }
+  strip = extrude(face, 1 mm)
+  // Tick marks every 10 mm
+  sketch tick_plan on xz(1 mm) { ticks = repeat(rect(0.8 mm, 6 mm, center: [0, -17 mm]), at: plot(i, from: -37, to: 37, count: 75, at: [i * 10 mm, 0 mm])) }
+  ticks = cut(tick_plan, depth: 0.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

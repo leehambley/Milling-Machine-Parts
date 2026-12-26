@@ -1,0 +1,14 @@
+partdown 3
+part "Spindle terminal box and fan" {
+  material "ABS"
+  color "#232427"
+  bought
+
+  // Terminal and air box above the housing
+  sketch plan on xy(560 mm) { outline = rect(128 mm, 108 mm, center: [-130 mm, 6 mm], corner: 8 mm) }
+  box = extrude(plan, 90 mm)
+  // Cooling fan with a round opening
+  sketch fan_plan on xy(650 mm) { frame_ring = rect(96 mm, 96 mm, center: [-130 mm, 6 mm], corner: 8 mm) - circle(d: 84 mm, center: [-130 mm, 6 mm]) + circle(d: 40 mm, center: [-130 mm, 6 mm]) + rect(92 mm, 6 mm, center: [-130 mm, 6 mm]) + rect(6 mm, 92 mm, center: [-130 mm, 6 mm]) }
+  fan = extrude(fan_plan, 36 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

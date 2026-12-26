@@ -1,0 +1,17 @@
+partdown 3
+part "Step clamp" {
+  material "1018 steel"
+  color "#2e3033"
+  bought
+
+  param x = -192 mm in -360..360 mm "Position along the table"
+  // Clamp block beside the vice
+  sketch block_plan on xy { block = rect(34 mm, 30 mm, center: [x, 165 mm], corner: 2 mm) }
+  block = extrude(block_plan, 24 mm)
+  // Stud into the T-slot
+  sketch stud_plan on xy(24 mm) { rod = circle(d: 10 mm, center: [x, 165 mm]) }
+  stud = extrude(stud_plan, 34 mm)
+  sketch nut_plan on xy(24 mm) { hex = ngon(6, across: 17 mm, center: [x, 165 mm]) }
+  nut = extrude(nut_plan, 9 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

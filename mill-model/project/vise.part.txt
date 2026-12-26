@@ -1,0 +1,24 @@
+partdown 3
+part "Precision vice" {
+  material "1018 steel"
+  color "#a7a9ab"
+  bought
+
+  param length = 230 mm in 180..280 mm "Vice length"
+  param width = 95 mm in 70..120 mm "Vice width"
+  param jaw_open = 33 mm in 0..60 mm "Jaw opening"
+  let x0 = -170 mm
+  // Ground bed bar
+  sketch plan on xy { outline = rect(length, width, center: [x0 + length / 2, 105 mm + width / 2]) }
+  bar = extrude(plan, 28 mm)
+  // Fixed jaw block at the left end
+  sketch fixed_plan on xy { outline = rect(65 mm, width, center: [x0 + 32.5 mm, 105 mm + width / 2]) }
+  fixed_jaw = extrude(fixed_plan, 70 mm, from: 28 mm)
+  // Sliding jaw
+  sketch slide_plan on xy { outline = rect(42 mm, width - 10 mm, center: [-105 mm + jaw_open + 21 mm, 105 mm + width / 2]) }
+  sliding_jaw = extrude(slide_plan, 48 mm, from: 28 mm)
+  // Row of cross holes in the bar
+  sketch row_plan on xz(-105 mm) { dots = repeat(circle(d: 11 mm), at: row(from: [-128 mm, 13 mm], to: [22 mm, 13 mm], count: 10)) }
+  cross_holes = cut(row_plan, depth: width)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

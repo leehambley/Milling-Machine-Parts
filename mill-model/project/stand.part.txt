@@ -1,0 +1,19 @@
+partdown 3
+part "Blue machine stand" {
+  material "1018 steel"
+  color "#2f7290"
+  bought
+
+  mass 45 kg
+  // rough: top size read from photos, height and doors guessed
+  param width = 670 mm in 500..900 mm "Stand width"
+  param depth = 585 mm in 400..800 mm "Stand depth"
+  param height = 600 mm in 400..900 mm "Stand height, guessed"
+  sketch plan on xy { outline = rect(width, depth, center: [0, -135 mm + depth / 2], corner: 8 mm) }
+  // Cabinet with its top face under the machine
+  body = extrude(plan, height, from: -212 mm - height)
+  // Door recess on the front
+  sketch door_plan on xz(135 mm) { doors = rect(width - 60 mm, height - 120 mm, center: [0, -212 mm - height / 2 - 20 mm], corner: 6 mm) - rect(4 mm, height, center: [0, -212 mm - height / 2]) }
+  door = cut(door_plan, depth: 4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,27 @@
+partdown 3
+part "Saddle" {
+  material "Grey cast iron" (density: 7200 kg/m3)
+  color "#8d8e8b"
+  made by cast then machine
+  or made by machine
+
+  param width = 297 mm in 250..340 mm "Saddle width along X"
+  param chamfer_size = 27 mm in 10..40 mm "Lower corner bevel"
+  let x0 = 23.5 mm - width / 2
+  let x1 = 23.5 mm + width / 2
+  // Block between table and base, lower corners bevelled
+  sketch face on xz { outline = polygon([[x0, -57 mm], [x1, -57 mm], [x1, -122 mm + chamfer_size], [x1 - chamfer_size, -122 mm], [x0 + chamfer_size, -122 mm], [x0, -122 mm + chamfer_size]]) }
+  body = extrude(face, 200 mm, down: true)
+  // Clearance for the X ball screw under the table
+  sketch x_plan on yz { channel = rect(36 mm, 34 mm, center: [102 mm, -62 mm]) }
+  x_channel = cut(x_plan)
+  // Clearance for the Y ball screw
+  sketch y_plan on xz { groove = rect(34 mm, 26 mm, center: [23.5 mm, -124 mm]) }
+  y_channel = cut(y_plan)
+  // Small tapped holes on the front face
+  sketch holes_plan on xz { dots = repeat(circle(d: 7 mm), at: [[-52 mm, -62 mm], [99 mm, -62 mm]]) }
+  front_holes = cut(holes_plan, depth: 10 mm, both: true)
+  frame y_way = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame x_way = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

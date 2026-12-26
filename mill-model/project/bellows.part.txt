@@ -1,0 +1,15 @@
+partdown 3
+part "Way bellows" {
+  material "Coated fabric" (density: 500 kg/m3)
+  color "#77797c"
+  bought
+
+  // rough: fold count and travel are approximate
+  param width = 110 mm in 90..112 mm "Bellows width"
+  param pitch = 23 mm in 12..30 mm "Fold spacing"
+  let n = 14
+  sketch side on yz(-11 mm) { strip = rect(8 mm, n * pitch, center: [263 mm, -55 mm + n * pitch / 2]) + repeat(polygon([[260 mm, -55 mm], [249 mm, -55 mm + pitch / 2], [260 mm, -55 mm + pitch]]), at: plot(i, from: 0, to: n - 1, count: n, at: [0 mm, i * pitch])) }
+  // Folded cover in front of the column way
+  folds = extrude(side, width / 2, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

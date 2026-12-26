@@ -1,0 +1,25 @@
+partdown 3
+part "Cast base with Y ways" {
+  material "Grey cast iron" (density: 7200 kg/m3)
+  color "#43474d"
+  made by cast then machine
+  or made by machine
+
+  param front = 127 mm in 100..160 mm "Bed front ahead of table edge"
+  param way_top = -122 mm in -135..-115 mm "Height of Y way tops"
+  // Cross section: bolt flanges, sloped sides and dovetail ways, centred on x 24
+  sketch section on xz(front) { outline = polygon([[-177 mm, -212 mm], [225 mm, -212 mm], [225 mm, -190 mm], [170 mm, -190 mm], [150 mm, -150 mm], [128 mm, -150 mm], [143 mm, way_top], [-95 mm, way_top], [-80 mm, -150 mm], [-102 mm, -150 mm], [-122 mm, -190 mm], [-177 mm, -190 mm]]) }
+  body = extrude(section, front + 270 mm, down: true)
+  // Rear pad that carries the column
+  sketch rear_plan on xy { pad = rect(272 mm, 168 mm, center: [24 mm, 354 mm]) }
+  rear = extrude(rear_plan, 72 mm, from: -212 mm)
+  // Slot for the Y ball screw
+  sketch slot_plan on xz(front) { groove = rect(40 mm, 30 mm, center: [24 mm, -135 mm]) }
+  screw_slot = cut(slot_plan, depth: front + 270 mm)
+  // Hex bolts and washers holding the base to the stand
+  sketch washer_plan on xy(-190 mm) { washers = repeat(circle(d: 28 mm), at: [[-156 mm, -41 mm], [204 mm, -41 mm], [-156 mm, 230 mm], [204 mm, 230 mm]]) }
+  washers = extrude(washer_plan, 3 mm)
+  sketch head_plan on xy(-187 mm) { heads = repeat(ngon(6, across: 19 mm), at: [[-156 mm, -41 mm], [204 mm, -41 mm], [-156 mm, 230 mm], [204 mm, 230 mm]]) }
+  bolt_heads = extrude(head_plan, 8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

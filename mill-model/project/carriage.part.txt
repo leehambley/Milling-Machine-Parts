@@ -1,0 +1,17 @@
+partdown 3
+part "Z carriage" {
+  material "Grey cast iron" (density: 7200 kg/m3)
+  color "#dcdad3"
+  made by cast then machine
+  or made by machine
+
+  param height = 300 mm in 220..340 mm "Carriage height"
+  // Saddle on the column way, hollow behind for the way and bellows
+  sketch plan on xy { outline = polygon([[-93 mm, 230 mm], [71 mm, 230 mm], [71 mm, 281.5 mm], [46 mm, 281.5 mm], [46 mm, 248 mm], [-68 mm, 248 mm], [-68 mm, 281.5 mm], [-93 mm, 281.5 mm]]) }
+  saddle_body = extrude(plan, height, from: 268 mm)
+  // Round swivel flange that the head turns on
+  sketch disc_plan on xz(-230 mm) { disc = circle(d: 156 mm, center: [-11 mm, 415 mm]) }
+  swivel = extrude(disc_plan, 8 mm)
+  frame z_way = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Scouring pad" {
+  material "Nylon pad" (density: 200 kg/m3)
+  color "#7a2638"
+  bought
+
+  // Red pad lying in the left tray
+  sketch plan on xy(-18 mm) { outline = rect(42 mm, 140 mm, center: [-343 mm, 90 mm], corner: 3 mm) }
+  pad = extrude(plan, 9 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

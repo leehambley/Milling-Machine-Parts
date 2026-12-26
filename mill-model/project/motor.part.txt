@@ -1,0 +1,22 @@
+partdown 3
+part "NEMA 34 stepper with encoder" {
+  material "Motor assembly" (density: 4700 kg/m3)
+  color "#202124"
+  bought
+
+  param frame_size = 86 mm in 85..87 mm "NEMA 34 face size"
+  param body = 123 mm in 90..160 mm "Body length with encoder"
+  param pilot = 69.6 mm in 69..70 mm "Bolt square"
+  // Square body with bevelled corners
+  sketch face on xy { outline = rect(frame_size, frame_size, corner: 8 mm) }
+  case_body = extrude(face, body)
+  // Recessed side faces of the laminations
+  sketch side_plan on yz(frame_size / 2) { flat = rect(52 mm, body - 45 mm, center: [0, body / 2], turn: 90 deg) }
+  label_flat = cut(side_plan, depth: 2 mm)
+  // Mounting holes through the front flange
+  flange_holes = hole(case_body.start, at: grid(center: [0, 0], count: [2, 2], step: [pilot, pilot]), d: 6.5 mm, depth: 14 mm)
+  // Output shaft toward the screw
+  sketch shaft_plan on xy { s = circle(d: 14 mm) }
+  shaft = extrude(shaft_plan, 30 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

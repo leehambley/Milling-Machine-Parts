@@ -1,0 +1,24 @@
+partdown 3
+part "Z motor mount" {
+  material "6061-T6"
+  color "#4a4d52"
+  made by saw then drill
+  or made by machine
+
+  // Plate bolted to the right side of the column
+  sketch side_plan on yz(81 mm) { p = rect(105 mm, 200 mm, center: [342 mm, 315 mm], corner: 6 mm) }
+  side_plate = extrude(side_plan, 12 mm)
+  // Round bearing flange
+  sketch flange_plan on yz(93 mm) { f = circle(d: 92 mm, center: [342 mm, 315 mm]) }
+  flange = extrude(flange_plan, 10 mm)
+  // Four spacer bars out to the motor plate
+  sketch rod_plan on yz(93 mm) { rods = repeat(circle(d: 12 mm), at: grid(center: [342 mm, 315 mm], count: [2, 2], step: [76 mm, 76 mm])) }
+  spacers = extrude(rod_plan, 87 mm)
+  // Coupling on the screw end
+  sketch cpl_plan on yz(103 mm) { c = circle(d: 40 mm, center: [342 mm, 315 mm]) - circle(d: 14 mm, center: [342 mm, 315 mm]) }
+  coupling = extrude(cpl_plan, 63 mm)
+  // Motor face plate
+  sketch face_plan on yz(180 mm) { q = rect(100 mm, 100 mm, center: [342 mm, 315 mm], corner: 6 mm) - circle(d: 36 mm, center: [342 mm, 315 mm]) }
+  motor_plate = extrude(face_plan, 16 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

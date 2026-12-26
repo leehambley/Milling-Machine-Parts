@@ -1,0 +1,12 @@
+partdown 3
+part "ATC spindle housing" {
+  material "6061-T6"
+  color "#cfcfcb"
+  bought
+
+  param width = 134 mm in 110..150 mm "Housing width"
+  // Square housing bolted to the left side of the head
+  sketch plan on xy { outline = rect(width, 112 mm, center: [-130 mm, 6 mm], corner: 5 mm) - circle(d: 60 mm, center: [-130 mm, 13 mm]) }
+  housing = extrude(plan, 253 mm, from: 307 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

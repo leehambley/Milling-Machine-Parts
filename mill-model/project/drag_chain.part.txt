@@ -1,0 +1,15 @@
+partdown 3
+part "Cable drag chain" {
+  material "PA12"
+  color "#161719"
+  bought
+
+  // rough: only the run lying on the stand is modelled, not the loop
+  param length = 480 mm in 300..600 mm "Run length"
+  sketch plan on xy { outline = rect(30 mm, length, center: [-205 mm, -40 mm + length / 2], corner: 4 mm) }
+  run = extrude(plan, 22 mm, from: -212 mm)
+  // Link openings
+  sketch gaps on xy(-190 mm) { openings = repeat(rect(20 mm, 8 mm), at: plot(i, from: 0, to: 27, count: 28, at: [-205 mm, -30 mm + i * 16 mm])) }
+  links = cut(gaps, depth: 14 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

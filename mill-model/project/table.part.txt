@@ -1,0 +1,33 @@
+partdown 3
+part "Table" {
+  material "Grey cast iron" (density: 7200 kg/m3)
+  color "#8f8c86"
+  made by cast then machine
+  or made by machine
+
+  param length = 764 mm in 600..900 mm "Table length"
+  param width = 200 mm in 150..240 mm "Table width"
+  param thick = 57 mm in 45..70 mm "Table thickness"
+  param slot_w = 12 mm in 10..16 mm "T-slot neck width"
+  param pocket_len = 50 mm in 30..70 mm "Coolant tray length"
+  let slot_end = length / 2 - 14 mm - pocket_len / 2
+  sketch plan on xy { outline = rect(length, width, center: [0, width / 2], corner: 3 mm) }
+  // Table slab
+  slab = extrude(plan, thick, from: -thick)
+  // Coolant trays at both ends
+  sketch tray_plan on xy { trays = repeat(rect(pocket_len, width - 36 mm, center: [0, width / 2], corner: 12 mm), at: [[-length / 2 + 14 mm + pocket_len / 2, 0], [length / 2 - 14 mm - pocket_len / 2, 0]]) }
+  trays = cut(tray_plan, depth: 18 mm)
+  // Three T-slots along X
+  sketch slot_plan on yz { slots = repeat(rect(slot_w, 12 mm, center: [0, -5 mm]) + rect(slot_w + 8 mm, 8 mm, center: [0, -14 mm]), at: [[40 mm, 0], [99 mm, 0], [158 mm, 0]]) }
+  t_slots = cut(slot_plan, depth: slot_end, both: true)
+  // Groove in the front face for travel stops
+  sketch groove_plan on yz { groove = rect(20 mm, 10 mm, center: [0, -35 mm]) }
+  front_groove = cut(groove_plan)
+  // Channel underneath for the X ball screw
+  sketch under_plan on yz { channel = rect(36 mm, 30 mm, center: [102 mm, -thick]) }
+  underside = cut(under_plan)
+  frame x_way = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame x_drive = place(origin: [-length / 2, 102 mm, -62 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame x_motor = place(origin: [-length / 2 - 107 mm, 102 mm, -62 mm], z: [-1, 0, 0], x: [0, 0.766, -0.643])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

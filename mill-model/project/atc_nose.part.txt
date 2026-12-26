@@ -1,0 +1,29 @@
+partdown 3
+part "ATC spindle nose and ISO30 holder" {
+  material "1018 steel"
+  color "#b9bdc0"
+  bought
+
+  param nose_d = 96 mm in 80..98 mm "Spindle nose diameter"
+  param tool_d = 10 mm in 3..16 mm "Cutter diameter"
+  param stickout = 41 mm in 20..60 mm "Cutter stick out"
+  // Ribbed collar under the housing
+  sketch collar_plan on xy(289 mm) { c = circle(d: nose_d + 2 mm, center: [-130 mm, 13 mm]) }
+  collar = extrude(collar_plan, 18 mm)
+  // Stainless spindle nose
+  sketch nose_plan on xy(226 mm) { n = circle(d: nose_d, center: [-130 mm, 13 mm]) }
+  nose = extrude(nose_plan, 63 mm)
+  // Neck of the tool holder
+  sketch neck_plan on xy(198 mm) { k = circle(d: 44 mm, center: [-130 mm, 13 mm]) }
+  neck = extrude(neck_plan, 28 mm)
+  // Holder flange
+  sketch flange_plan on xy(188 mm) { f = circle(d: 50 mm, center: [-130 mm, 13 mm]) }
+  flange = extrude(flange_plan, 10 mm)
+  // Black collet nut
+  sketch nut_plan on xy(163 mm) { u = circle(d: 52 mm, center: [-130 mm, 13 mm]) }
+  collet_nut = extrude(nut_plan, 25 mm)
+  // End mill shank
+  sketch mill_plan on xy(163 mm) { m = circle(d: tool_d, center: [-130 mm, 13 mm]) }
+  end_mill = extrude(mill_plan, stickout, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

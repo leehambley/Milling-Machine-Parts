@@ -1,0 +1,14 @@
+partdown 3
+part "Air solenoid valves" {
+  material "6061-T6"
+  color "#3a3c40"
+  bought
+
+  // Manifold on top of the drive
+  sketch base_plan on xy(548 mm) { m = rect(80 mm, 100 mm, center: [165 mm, 137 mm]) }
+  manifold = extrude(base_plan, 34 mm)
+  // Four coil blocks
+  sketch coil_plan on xy(582 mm) { coils = repeat(rect(62 mm, 20 mm), at: plot(i, from: 0, to: 3, count: 4, at: [165 mm, 101 mm + i * 24 mm])) }
+  coils = extrude(coil_plan, 54 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "X limit sensor and bracket" {
+  material "1018 steel"
+  color "#b8babd"
+  made by shear then drill
+
+  // Flat bracket on the inner motor plate
+  sketch face on yz(-421 mm) { plate = rect(50 mm, 46 mm, center: [28 mm, -96 mm], corner: 6 mm) }
+  bracket = extrude(face, 6 mm)
+  // M12 inductive sensor pointing along the table
+  sketch body_plan on yz(-455 mm) { tube = circle(d: 12 mm, center: [22 mm, -95 mm]) }
+  body = extrude(body_plan, 85 mm)
+  sketch nut_plan on yz(-427 mm) { hex = ngon(6, across: 17 mm, center: [22 mm, -95 mm]) }
+  nut = extrude(nut_plan, 6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
