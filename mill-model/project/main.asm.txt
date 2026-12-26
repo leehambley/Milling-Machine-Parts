@@ -34,7 +34,9 @@ assembly "Mill base and table" {
   use chain = part("drag_chain.part")
   use carriage = part("carriage.part")
   use zdrive = part("z_drive.part")
-  use head = part("head.part")
+  use adapter = part("spindle_adapter.part")
+  use splate = part("spindle_plate.part")
+  use pivot = part("spindle_pivot.part")
   use vfd = part("vfd.part")
   use valves = part("valves.part")
   use mount = part("atc_mount.part")
@@ -85,13 +87,18 @@ assembly "Mill base and table" {
   joint zdrive_on = fixed(stand.base, zdrive.base, same_way: true)
   frame z_motor = place(origin: [196 mm, 342 mm, 315 mm], z: [1, 0, 0], x: [0, 1, 0])
   joint zmotor_on = fixed(z_motor, zmotor.base, same_way: true)
-  // why: Z slide; carriage, head, drive and spindle move together. Travel is guessed
+  // why: Z slide; carriage, plates and spindle move together. Travel is guessed
   frame z_way = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   joint z_slide = prismatic(z_way, carriage.z_way, limit: -90..200 mm, at: 0 mm, same_way: true)
-  joint head_on = fixed(carriage.base, head.base, same_way: true)
-  joint vfd_on = fixed(carriage.base, vfd.base, same_way: true)
-  joint valves_on = fixed(carriage.base, valves.base, same_way: true)
-  joint mount_on = fixed(carriage.base, mount.base, same_way: true)
-  joint top_on = fixed(carriage.base, top.base, same_way: true)
-  joint nose_on = fixed(carriage.base, nose.base, same_way: true)
+  // Gear head removed: the spindle hangs on two plates, off the carriage's round tramming face
+  joint adapter_on = fixed(carriage.base, adapter.base, same_way: true)
+  joint pivot_on = fixed(adapter.base, pivot.base, same_way: true)
+  joint splate_on = fixed(adapter.base, splate.base, same_way: true)
+  // rough: the drive and valves sat on the gear head; shown on the side of the column for now
+  frame drive_spot = place(origin: [1 mm, 206 mm, 150 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint vfd_on = fixed(drive_spot, vfd.base, same_way: true)
+  joint valves_on = fixed(drive_spot, valves.base, same_way: true)
+  joint mount_on = fixed(splate.spindle, mount.base, same_way: true)
+  joint top_on = fixed(splate.spindle, top.base, same_way: true)
+  joint nose_on = fixed(splate.spindle, nose.base, same_way: true)
 }

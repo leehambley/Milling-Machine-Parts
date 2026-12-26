@@ -1,6 +1,6 @@
 # Mill model
 
-Reference model of the whole mill: stand, base, column, saddle, table, head,
+Reference model of the whole mill: stand, base, column, saddle, table,
 ATC spindle, screws and the X, Y and Z motors.
 
 ![Four views of the mill](preview.png)
@@ -32,6 +32,23 @@ before making a part to fit it. The source marks these axis travels as guesses:
 | X | -200 to 200 mm |
 | Y | -100 to 40 mm |
 | Z | -90 to 200 mm |
+
+## Spindle mount (first pass)
+
+The gear head is gone. Two aluminium plates hang the ATC spindle off the Z carriage:
+
+- **Adapter plate** (200 x 170 mm, 25 mm thick with its round face): takes the place of the
+  round tramming face, which leaves with the gear head casting.
+- **Spindle plate** (200 x 253 x 20 mm): turns about 3 degrees each way on a 20 mm pivot pin
+  and clamps with four M10 bolts beside the spindle housing, to tram it left to right.
+
+Guesses to measure before cutting: the round face (156 mm across, centred at X = -11 mm,
+Z = 415 mm), the carriage bolts (four M12 on a 125 mm circle) and the spindle's own bolt
+pattern (four M8, 100 x 200 mm). The drive and valves, which sat on the gear head, are shown
+on the side of the column as a placeholder.
+
+The spindle axis moves from Y = 13 mm to Y = 136 mm. With the modelled Y travel it reaches
+from 96 mm behind the front edge of the table to past its back edge, not the front half.
 
 ## Belt drives (first pass)
 

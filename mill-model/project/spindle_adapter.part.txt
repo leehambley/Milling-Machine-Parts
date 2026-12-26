@@ -1,0 +1,29 @@
+partdown 3
+part "Spindle adapter plate" {
+  material "Aluminium 5754 (AlMg3)" (density: 2670 kg/m3)
+  color "#b9bec4"
+  made by saw then machine
+
+  // rough: face diameter, height and bolt circle are not measured yet; measure the carriage first
+  param face_d = 156 mm in 120..200 mm "Round face diameter"
+  param bolt_circle = 125 mm in 80..180 mm "Carriage bolt circle"
+  param width = 200 mm in 180..240 mm "Plate width"
+  let k = bolt_circle / 2 * sin(45 deg)
+  // Round face that replaces the one on the gear head
+  sketch face_plan on xz(-230 mm) { face = circle(d: face_d, center: [-11 mm, 415 mm]) }
+  round_face = extrude(face_plan, 5 mm)
+  sketch plan on xz(-225 mm) { outline = rect(width, 170 mm, center: [-11 mm, 415 mm], corner: 8 mm) }
+  plate = extrude(plan, 20 mm)
+  // Four M12 bolts into the carriage, heads sunk
+  sketch bolt_plan on xz(-205 mm) { bolts = repeat(circle(d: 13 mm), at: [[-11 mm - k, 415 mm - k], [-11 mm + k, 415 mm - k], [-11 mm - k, 415 mm + k], [-11 mm + k, 415 mm + k]]) }
+  carriage_holes = cut(bolt_plan)
+  sketch head_plan on xz(-205 mm) { heads = repeat(circle(d: 20 mm), at: [[-11 mm - k, 415 mm - k], [-11 mm + k, 415 mm - k], [-11 mm - k, 415 mm + k], [-11 mm + k, 415 mm + k]]) }
+  head_seats = cut(head_plan, depth: 13 mm)
+  // M10 threads for the tramming bolts, outside the spindle housing
+  sketch tap_plan on xz(-205 mm) { taps = repeat(circle(d: 8.5 mm), at: grid(center: [-11 mm, 415 mm], count: [2, 2], step: [170 mm, 120 mm])) }
+  tram_taps = cut(tap_plan)
+  // Hole for the pivot pin, on the centre of the round face
+  sketch pivot_plan on xz(-205 mm) { pin = circle(d: 20 mm, center: [-11 mm, 415 mm]) }
+  pivot_hole = cut(pivot_plan, depth: 12 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Tramming pivot pin" {
+  material "1018 steel"
+  color "#8f959b"
+  made by turn
+
+  // Pin that the spindle plate turns on
+  sketch plan on xz(-216.5 mm) { pin = circle(d: 20 mm, center: [-11 mm, 415 mm]) }
+  pin = extrude(plan, 23 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

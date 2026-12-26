@@ -1,0 +1,31 @@
+partdown 3
+part "Spindle plate" {
+  material "Aluminium 5754 (AlMg3)" (density: 2670 kg/m3)
+  color "#c9cdd2"
+  made by saw then machine
+
+  param width = 200 mm in 180..240 mm "Plate width"
+  // Plate behind the spindle housing
+  sketch plan on xz(-205 mm) { outline = rect(width, 253 mm, center: [-11 mm, 433.5 mm], corner: 8 mm) }
+  plate = extrude(plan, 20 mm)
+  // why: slots let the plate turn about 3 degrees each way on the pivot, to tram the spindle
+  sketch slot_plan on xz(-185 mm) {
+    a = slot(from: [70.5 mm, 479.9 mm], to: [77.5 mm, 470.1 mm], width: 11 mm)
+    b = slot(from: [-92.5 mm, 479.9 mm], to: [-99.5 mm, 470.1 mm], width: 11 mm)
+    c = slot(from: [70.5 mm, 350.1 mm], to: [77.5 mm, 359.9 mm], width: 11 mm)
+    d = slot(from: [-92.5 mm, 350.1 mm], to: [-99.5 mm, 359.9 mm], width: 11 mm)
+    all_slots = a + b + c + d
+  }
+  tram_slots = cut(slot_plan)
+  // rough: four M8 screws into the back of the housing; the real hole pattern is not measured
+  sketch screw_plan on xz(-185 mm) { screws = repeat(circle(d: 9 mm), at: grid(center: [-11 mm, 433.5 mm], count: [2, 2], step: [100 mm, 200 mm])) }
+  spindle_holes = cut(screw_plan)
+  sketch seat_plan on xz(-195 mm) { seats = repeat(circle(d: 15 mm), at: grid(center: [-11 mm, 433.5 mm], count: [2, 2], step: [100 mm, 200 mm])) }
+  head_seats = cut(seat_plan, depth: 10 mm)
+  // Hole for the pivot pin, open to the back
+  sketch pivot_plan on xz(-193 mm) { pin = circle(d: 20 mm, center: [-11 mm, 415 mm]) }
+  pivot_hole = cut(pivot_plan, depth: 12 mm)
+  // Moves the spindle from the left of the old head to the middle of the carriage
+  frame spindle = place(origin: [119 mm, 123 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
