@@ -29,7 +29,7 @@ assembly "Mill base and table" {
   use ycover = part("belt_cover.part", belt: y_belt)
   use xsensor_tube = part("sensor_tube.part")
   use xsensor = part("sensor.part")
-  use ysensor = part("sensor.part", nut_a: 15 mm, nut_b: 29 mm)
+  use ysensor = part("sensor.part", nut_a: 15 mm, nut_b: 25 mm)
   use xmagnet = part("magnet.part")
   use ymagnet = part("magnet.part")
   use vise = part("vise.part")

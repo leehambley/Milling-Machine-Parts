@@ -51,6 +51,9 @@ part "Y motor plate" {
   // Clearance hole for the M12 sensor, held by its own two nuts
   sketch sensor_plan on xy { hole_m12 = circle(d: 12.5 mm, center: [-45 mm, 40 mm]) }
   sensor_hole = cut(sensor_plan)
+  // why: sinks the outer nut 4 mm, so a sensor only 32 mm long still fills both nuts
+  sketch nut_plan on xy(thick) { nut_seat = circle(d: 22 mm, center: [-45 mm, 40 mm]) }
+  sensor_nut_seat = cut(nut_plan, depth: 4 mm)
   // why: tip 19 mm behind the plate leaves 5 mm to the magnet at the guessed end of Y travel
   frame sensor = place(origin: [-45 mm, 40 mm, -19 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

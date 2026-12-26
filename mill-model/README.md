@@ -56,15 +56,16 @@ Differences from the FreeCAD parts:
 
 ## Limit sensors
 
-The motor plates hold an M12 hall sensor each, in place of the sheet-metal bracket. Each
+The motor plates hold a hall sensor each, in place of the sheet-metal bracket. Each
 sensor faces a 10 x 3 mm magnet glued to the saddle.
 
 - **X:** on a tube screwed to the plate, reaching in under the table. With a 10 mm sensing
   range it trips at about X = +140 mm, before the motor meets the column foot.
 - **Y:** in a lug on the plate, facing the saddle front. It trips at about Y = -95 mm.
 
-The M12 size, 60 mm sensor length and 10 mm sensing range are assumptions. There is one
-sensor per axis, so the other end of each travel has none.
+The sensors are NJK-5002C: 12 x 32 mm body, 0 to 10 mm range, 5 to 30 V DC, NPN, normally
+open, 110 cm cable. The magnet size is a guess. Check which face of the magnet trips the
+sensor before gluing it. There is one sensor per axis, so the other end of each travel has none.
 
 Known limits:
 

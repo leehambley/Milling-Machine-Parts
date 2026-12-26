@@ -1,13 +1,13 @@
 partdown 3
-part "M12 hall limit sensor" {
+part "NJK-5002C hall sensor" {
   material "Sensor assembly" (density: 5000 kg/m3)
   color "#c9a23a"
   bought
 
-  // rough: M12 is the size of the sensor drawn before, not a checked part number; length guessed
-  param length = 60 mm in 35..90 mm "Body length"
-  param nut_a = 18 mm in 5..60 mm "First nut behind the tip"
-  param nut_b = 18 mm in 5..60 mm "Second nut behind the tip"
+  // Body size from the listing: 12 x 32 mm, 0 to 10 mm range, NPN, normally open
+  param length = 32 mm in 30..60 mm "Body length"
+  param nut_a = 14 mm in 5..60 mm "First nut behind the tip"
+  param nut_b = 14 mm in 5..60 mm "Second nut behind the tip"
   sketch body_plan on xy { body = circle(d: 12 mm) }
   body = extrude(body_plan, length)
   // Lock nuts
