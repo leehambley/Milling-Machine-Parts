@@ -38,7 +38,15 @@ before making a part to fit it. The source marks these axis travels as guesses:
 ![X and Y belt drives with the covers and castings hidden](belt-drives.png)
 
 The X and Y motors hang on belt-drive plates in place of the welded standoffs. The bolt
-patterns, bearing seats and 10 mm + 10 mm plates follow `Milling Machine Parts.FCStd`.
+patterns and bearing seats follow `Milling Machine Parts.FCStd`. Each plate is one piece of
+20 mm aluminium (drawn as EN AW-5754, AlMg3), milled down to 10 mm at the motor. One
+350 x 350 x 20 mm piece makes both.
+
+**Do not cut the bearing seats yet.** The X seat (32 mm, 13 mm deep, from the front) and Y seat
+(35 mm, 16 mm deep, from the machine side) are copied from the FreeCAD file, which says to
+measure them first. The bearing in the scan of the original Y plate looks like a 3202 size
+(15 x 35 x 15.9 mm). The X bearing, both screw ends and how the inner rings are clamped are
+still unknown.
 
 | | X | Y |
 | --- | --- | --- |
@@ -50,7 +58,7 @@ Differences from the FreeCAD parts:
 
 - The FreeCAD parts use a 350 mm belt at 115 mm centres. That is too short for the motors
   to clear the table (X) and saddle (Y).
-- The doublers run out along the arms, to stiffen the longer reach.
+- Each plate is one piece, in place of a plate and a separate bearing doubler.
 - The Y arm points the other way, to the right.
 - The Y sensor sits on the right of the Y screw, so the X motor can pass over the left of the
   Y plate.

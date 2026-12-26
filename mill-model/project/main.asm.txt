@@ -16,13 +16,11 @@ assembly "Mill base and table" {
   use ymotor = part("motor.part")
   use xmotor = part("motor.part")
   use xplate = part("x_motor_plate.part", belt: x_belt)
-  use xdoubler = part("x_doubler.part", belt: x_belt)
   use xpulley_s = part("pulley.part")
   use xpulley_m = part("pulley.part")
   use xbelt = part("belt.part", belt: x_belt)
   use xcover = part("belt_cover.part", belt: x_belt)
   use yplate = part("y_motor_plate.part", belt: y_belt)
-  use ydoubler = part("y_doubler.part", belt: y_belt)
   use ypulley_s = part("pulley.part")
   use ypulley_m = part("pulley.part")
   use ybelt = part("belt.part", belt: y_belt)
@@ -67,19 +65,17 @@ assembly "Mill base and table" {
   joint clamp_r_on = fixed(table.base, clamp_r.base, same_way: true)
   joint pad_on = fixed(table.base, pad.base, same_way: true)
 
-  // Belt drives: plate, doubler, motor, two pulleys, belt and cover on each axis
+  // Belt drives: plate, motor, two pulleys, belt and cover on each axis
   // why: Y motor lies beside the bed, under the right of the table; 525 mm belt clears the saddle
   frame y_drive = place(origin: [23.5 mm, -127 mm, -129 mm], z: [0, -1, 0], x: [1, 0, 0])
   joint yplate_on = fixed(y_drive, yplate.base, same_way: true)
   // why: X motor lies in front of the table at its left end, clear of the column foot; 450 mm belt clears the front edge
   joint xplate_on = fixed(table.x_drive, xplate.base, same_way: true)
-  joint xdoubler_on = fixed(xplate.front, xdoubler.base, same_way: true)
   joint xmotor_on = fixed(xplate.motor, xmotor.base, same_way: true)
   joint xpulley_s_on = fixed(xplate.screw_pulley, xpulley_s.base, same_way: true)
   joint xpulley_m_on = fixed(xplate.motor_pulley, xpulley_m.base, same_way: true)
   joint xbelt_on = fixed(xplate.belt_plane, xbelt.base, same_way: true)
   joint xcover_on = fixed(xplate.front, xcover.base, same_way: true)
-  joint ydoubler_on = fixed(yplate.front, ydoubler.base, same_way: true)
   joint ymotor_on = fixed(yplate.motor, ymotor.base, same_way: true)
   joint ypulley_s_on = fixed(yplate.screw_pulley, ypulley_s.base, same_way: true)
   joint ypulley_m_on = fixed(yplate.motor_pulley, ypulley_m.base, same_way: true)

@@ -14,10 +14,10 @@ part "Belt cover" {
   sketch plan on xy(10.5 mm) { outline = slot(from: [0, 0], to: [centres + travel, 0], width: 55 mm) }
   box = extrude(plan, top - 10.5 mm)
   hollow = shell(open: box.start, wall: wall)
-  // why: the doubler is 10 mm proud of the arm, so the rim steps up over it
+  // why: the plate is 10 mm thicker near the bearing, so the rim steps up over it
   sketch step_plan on xy(20 mm) { step = rect(centres - 49 mm + 40 mm, 80 mm, center: [(centres - 49 mm - 40 mm) / 2, 0]) }
   rim_step = cut(step_plan, depth: 10 mm)
-  // Ears for two M4 screws into the doubler
+  // Ears for two M4 screws into the plate
   sketch ear_plan on xy(20 mm) { ears = repeat(rect(12 mm, 14 mm, corner: 2 mm), at: [[75 mm, -32 mm], [75 mm, 32 mm]]) - repeat(circle(d: 4.5 mm), at: [[75 mm, -33.5 mm], [75 mm, 33.5 mm]]) }
   ears = extrude(ear_plan, 4 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
