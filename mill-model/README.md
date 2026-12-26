@@ -37,8 +37,9 @@ before making a part to fit it. The source marks these axis travels as guesses:
 
 The gear head is gone. A stack of aluminium plates hangs the ATC spindle off the Z carriage:
 
-- **Adapter plate** (200 x 170 mm, 25 mm thick with its round face): takes the place of the
-  round tramming face, which leaves with the gear head casting.
+- **Adapter plate** (200 x 170 mm, 28 mm thick with its round face): carries the
+  round tramming face from the photo-based model (156 mm across, 8 mm thick). The original
+  leaves with the gear head casting.
 - **Three spacer plates** (200 x 170 x 20 mm each, two with an open middle): bring the spindle
   60 mm forward. Four long M10 screws clamp the stack to the adapter.
 - **Spindle plate** (200 x 253 x 20 mm): turns about 3 degrees each way on a 20 mm pivot pin
@@ -49,8 +50,8 @@ Z = 415 mm), the carriage bolts (four M12 on a 125 mm circle) and the spindle's 
 pattern (four M8, 100 x 200 mm). The drive and valves, which sat on the gear head, are shown
 on the side of the column as a placeholder.
 
-The spindle axis is at Y = 76 mm, 154 mm in front of the carriage face. With the modelled Y
-travel it reaches from 36 mm to 176 mm behind the front edge of the 200 mm deep table.
+The spindle axis is at Y = 73 mm, 157 mm in front of the carriage face. With the modelled Y
+travel it reaches from 33 mm to 173 mm behind the front edge of the 200 mm deep table.
 
 ## Belt drives (first pass)
 

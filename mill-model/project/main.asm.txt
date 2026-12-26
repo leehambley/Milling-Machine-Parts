@@ -96,7 +96,7 @@ assembly "Mill base and table" {
   // Gear head removed: the spindle hangs on plates, off the carriage's round tramming face
   // why: 60 mm of spacers puts the spindle near the middle of the table over the Y travel
   joint adapter_on = fixed(carriage.base, adapter.base, same_way: true)
-  joint spacer_a_on = fixed(adapter.base, spacer_a.base, same_way: true)
+  joint spacer_a_on = fixed(adapter.next, spacer_a.base, same_way: true)
   joint spacer_b_on = fixed(spacer_a.next, spacer_b.base, same_way: true)
   joint spacer_c_on = fixed(spacer_b.next, spacer_c.base, same_way: true)
   joint pivot_on = fixed(spacer_c.next, pivot.base, same_way: true)

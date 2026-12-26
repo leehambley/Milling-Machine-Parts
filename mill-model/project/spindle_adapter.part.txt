@@ -4,23 +4,24 @@ part "Spindle adapter plate" {
   color "#b9bec4"
   made by saw then machine
 
-  // rough: face diameter, height and bolt circle are not measured yet; measure the carriage first
+  // rough: face size comes from photos and the bolt circle is a guess; measure the carriage first
   param face_d = 156 mm in 120..200 mm "Round face diameter"
   param bolt_circle = 125 mm in 80..180 mm "Carriage bolt circle"
   param width = 200 mm in 180..240 mm "Plate width"
   let k = bolt_circle / 2 * sin(45 deg)
-  // Round face that replaces the one on the gear head
+  // Round tramming face, as in the photo-based model: 156 mm across, 8 mm thick, on the carriage
   sketch face_plan on xz(-230 mm) { face = circle(d: face_d, center: [-11 mm, 415 mm]) }
-  round_face = extrude(face_plan, 5 mm)
-  sketch plan on xz(-225 mm) { outline = rect(width, 170 mm, center: [-11 mm, 415 mm], corner: 8 mm) }
+  round_face = extrude(face_plan, 8 mm)
+  sketch plan on xz(-222 mm) { outline = rect(width, 170 mm, center: [-11 mm, 415 mm], corner: 8 mm) }
   plate = extrude(plan, 20 mm)
   // Four M12 bolts into the carriage, heads sunk
-  sketch bolt_plan on xz(-205 mm) { bolts = repeat(circle(d: 13 mm), at: [[-11 mm - k, 415 mm - k], [-11 mm + k, 415 mm - k], [-11 mm - k, 415 mm + k], [-11 mm + k, 415 mm + k]]) }
+  sketch bolt_plan on xz(-202 mm) { bolts = repeat(circle(d: 13 mm), at: [[-11 mm - k, 415 mm - k], [-11 mm + k, 415 mm - k], [-11 mm - k, 415 mm + k], [-11 mm + k, 415 mm + k]]) }
   carriage_holes = cut(bolt_plan)
-  sketch head_plan on xz(-205 mm) { heads = repeat(circle(d: 20 mm), at: [[-11 mm - k, 415 mm - k], [-11 mm + k, 415 mm - k], [-11 mm - k, 415 mm + k], [-11 mm + k, 415 mm + k]]) }
+  sketch head_plan on xz(-202 mm) { heads = repeat(circle(d: 20 mm), at: [[-11 mm - k, 415 mm - k], [-11 mm + k, 415 mm - k], [-11 mm - k, 415 mm + k], [-11 mm + k, 415 mm + k]]) }
   head_seats = cut(head_plan, depth: 13 mm)
   // M10 threads for the four screws that clamp the spacer plates
-  sketch tap_plan on xz(-205 mm) { taps = repeat(circle(d: 8.5 mm), at: grid(center: [-11 mm, 415 mm], count: [2, 2], step: [170 mm, 50 mm])) }
+  sketch tap_plan on xz(-202 mm) { taps = repeat(circle(d: 8.5 mm), at: grid(center: [-11 mm, 415 mm], count: [2, 2], step: [170 mm, 50 mm])) }
   stack_taps = cut(tap_plan)
+  frame next = place(origin: [0, -3 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }
