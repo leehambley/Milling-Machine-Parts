@@ -5,7 +5,7 @@ part "X motor plate" {
   made by saw then machine
   or made by waterjet then machine
 
-  param belt = 425 mm in 350..600 mm "HTD 5M belt length"
+  param belt = 450 mm in 350..600 mm "HTD 5M belt length"
   param swing = 4 deg in 0..8 deg "Motor raised around the screw"
   param travel = 5 mm in 3..8 mm "Belt tension slot, each way"
   param flange = 86 mm in 80..90 mm "Motor flange size"
@@ -13,27 +13,29 @@ part "X motor plate" {
   // why: equal 24 tooth, 5 mm pitch pulleys, so centres are half of belt less 24 teeth
   let centres = (belt - 24 * 5 mm) / 2
   let tip = centres + travel + flange / 2 + 3 mm
+  // why: turns the bolt pattern so the arm points to the front of the table
+  let aim = 180 deg - swing
   let half = flange / 2 + 3 mm
   // Plate on the machine's own bolt pattern, with an arm out to the motor
   sketch plan on xy {
     mount = polygon([[-30 mm, -57.52 mm], [30 mm, -57.52 mm], [60 mm, -39.51 mm], [60 mm, -11.51 mm], [14.3 mm, 20.5 mm], [-14.3 mm, 20.5 mm], [-60 mm, -11.51 mm], [-60 mm, -39.51 mm]]) + circle(d: 50 mm)
     arm = polygon([[0, -25 mm], [65 mm, -half], [tip, -half], [tip, half], [65 mm, half], [0, 25 mm]])
-    // Lug that holds the X limit sensor, under the front of the table
-    lug = polygon([[-60 mm, -20 mm], [-94 mm, 18 mm], [-80 mm, 37.5 mm], [-28 mm, 20 mm]]) + circle(d: 30 mm, center: [-80 mm, 23 mm])
-    outline = turn(mount + lug, swing) + arm
+    // Lug that holds the X limit sensor, under the back of the table
+    lug = polygon([[60 mm, -20 mm], [94 mm, 18 mm], [80 mm, 37.5 mm], [28 mm, 20 mm]]) + circle(d: 30 mm, center: [80 mm, 23 mm])
+    outline = turn(mount + lug, aim) + arm
   }
   plate = extrude(plan, thick)
   // Three M10 mounting bolts, and the plain holes the original plate has
   sketch bolt_plan on xy {
     bolts = repeat(circle(d: 10 mm), at: [[-45 mm, -18.11 mm], [45 mm, -18.11 mm], [0, -48.11 mm]])
     plain = circle(d: 8 mm, center: [-35 mm, -42.75 mm])
-    all_holes = turn(bolts, swing) + turn(plain, swing)
+    all_holes = turn(bolts, aim) + turn(plain, aim)
   }
   mount_holes = cut(bolt_plan)
   // Head seats, leaving 9 mm under the bolt heads as on the original
   sketch seat_plan on xy(thick) {
     seats = repeat(circle(d: 15 mm), at: [[-45 mm, -18.11 mm], [45 mm, -18.11 mm], [0, -48.11 mm]])
-    all_seats = turn(seats, swing)
+    all_seats = turn(seats, aim)
   }
   head_seats = cut(seat_plan, depth: thick - 9 mm)
   // Clearance for the screw, then the seat of the 32 mm bearing, open to the front
@@ -52,16 +54,16 @@ part "X motor plate" {
   sketch joint_plan on xy { taps = repeat(circle(d: 5 mm), at: [[centres - 60 mm, -34 mm], [centres - 60 mm, 34 mm]]) }
   doubler_taps = cut(joint_plan)
   // Clearance hole for the M12 sensor, held by its own two nuts
-  sketch sensor_plan on xy { hole_m12 = turn(circle(d: 12.5 mm, center: [-80 mm, 23 mm]), swing) }
+  sketch sensor_plan on xy { hole_m12 = turn(circle(d: 12.5 mm, center: [80 mm, 23 mm]), aim) }
   sensor_hole = cut(sensor_plan)
   // why: sinks the outer nut 4 mm, so the 32 mm long sensor still fills both nuts
-  sketch nut_plan on xy(thick) { nut_seat = turn(circle(d: 22 mm, center: [-80 mm, 23 mm]), swing) }
+  sketch nut_plan on xy(thick) { nut_seat = turn(circle(d: 22 mm, center: [80 mm, 23 mm]), aim) }
   sensor_nut_seat = cut(nut_plan, depth: 4 mm)
-  let sx = -80 mm * cos(swing) - 23 mm * sin(swing)
-  let sy = 23 mm * cos(swing) - 80 mm * sin(swing)
+  let sx = 80 mm * cos(aim) - 23 mm * sin(aim)
+  let sy = 23 mm * cos(aim) + 80 mm * sin(aim)
   // why: tip stays close to the plate, so it takes almost no table travel
-  frame sensor = place(origin: [sx, sy, -19 mm], z: [0, 0, 1], x: [cos(swing), sin(swing), 0])
-  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(swing), sin(swing), 0])
+  frame sensor = place(origin: [sx, sy, -19 mm], z: [0, 0, 1], x: [cos(aim), sin(aim), 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(aim), sin(aim), 0])
   frame front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame motor = place(origin: [centres, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
   frame belt_plane = place(origin: [0, 0, 32.25 mm], z: [0, 0, 1], x: [1, 0, 0])

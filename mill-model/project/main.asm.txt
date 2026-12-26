@@ -1,6 +1,6 @@
 partdown 3
 assembly "Mill base and table" {
-  param x_belt = 425 mm in 350..600 mm "X belt length"
+  param x_belt = 450 mm in 350..600 mm "X belt length"
   param y_belt = 525 mm in 350..600 mm "Y belt length"
   use stand = part("stand.part")
   use bed = part("bed.part")
@@ -71,7 +71,7 @@ assembly "Mill base and table" {
   // why: Y motor lies beside the bed, under the right of the table; 525 mm belt clears the saddle
   frame y_drive = place(origin: [23.5 mm, -127 mm, -129 mm], z: [0, -1, 0], x: [1, 0, 0])
   joint yplate_on = fixed(y_drive, yplate.base, same_way: true)
-  // why: X motor lies behind the table at its left end; 425 mm belt clears the back edge
+  // why: X motor lies in front of the table at its left end, clear of the column foot; 450 mm belt clears the front edge
   joint xplate_on = fixed(table.x_drive, xplate.base, same_way: true)
   joint xdoubler_on = fixed(xplate.front, xdoubler.base, same_way: true)
   joint xmotor_on = fixed(xplate.motor, xmotor.base, same_way: true)

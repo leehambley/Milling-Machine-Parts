@@ -18,7 +18,8 @@ part "Y motor plate" {
     mount = polygon([[-16.7 mm, -45 mm], [16.7 mm, -45 mm], [61 mm, -19.4 mm], [61 mm, 10.6 mm], [45 mm, 25 mm], [-45 mm, 25 mm], [-61 mm, 10.6 mm], [-61 mm, -19.4 mm]])
     arm = polygon([[0, -25 mm], [65 mm, -half], [tip, -half], [tip, half], [65 mm, half], [0, 25 mm]])
     // Lug that holds the Y limit sensor, pointing at the saddle front
-    lug = polygon([[-61 mm, 5 mm], [-59 mm, 40 mm], [-31 mm, 42 mm], [-18 mm, 20 mm]]) + circle(d: 28 mm, center: [-45 mm, 40 mm])
+    // why: on the arm side, so the X motor can pass over the left of this plate
+    lug = polygon([[18 mm, 20 mm], [31 mm, 42 mm], [59 mm, 42 mm], [70 mm, 30 mm]]) + circle(d: 28 mm, center: [45 mm, 40 mm])
     outline = mount + lug + arm
   }
   plate = extrude(plan, thick)
@@ -49,13 +50,13 @@ part "Y motor plate" {
   sketch joint_plan on xy { taps = repeat(circle(d: 5 mm), at: [[centres - 60 mm, -34 mm], [centres - 60 mm, 34 mm]]) }
   doubler_taps = cut(joint_plan)
   // Clearance hole for the M12 sensor, held by its own two nuts
-  sketch sensor_plan on xy { hole_m12 = circle(d: 12.5 mm, center: [-45 mm, 40 mm]) }
+  sketch sensor_plan on xy { hole_m12 = circle(d: 12.5 mm, center: [45 mm, 40 mm]) }
   sensor_hole = cut(sensor_plan)
   // why: sinks the outer nut 4 mm, so a sensor only 32 mm long still fills both nuts
-  sketch nut_plan on xy(thick) { nut_seat = circle(d: 22 mm, center: [-45 mm, 40 mm]) }
+  sketch nut_plan on xy(thick) { nut_seat = circle(d: 22 mm, center: [45 mm, 40 mm]) }
   sensor_nut_seat = cut(nut_plan, depth: 4 mm)
   // why: tip 19 mm behind the plate leaves 8 mm to the saddle at the guessed end of Y travel
-  frame sensor = place(origin: [-45 mm, 40 mm, -19 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame sensor = place(origin: [45 mm, 40 mm, -19 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame motor = place(origin: [centres, 0, 0], z: [0, 0, -1], x: [1, 0, 0])

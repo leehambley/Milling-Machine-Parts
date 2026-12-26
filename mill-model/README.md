@@ -42,9 +42,9 @@ patterns, bearing seats and 10 mm + 10 mm plates follow `Milling Machine Parts.F
 
 | | X | Y |
 | --- | --- | --- |
-| Motor position | behind the table, left end | beside the bed, under the right of the table |
-| Belt (HTD 5M, 15 mm, 24T to 24T) | 425 mm | 525 mm |
-| Centre distance | 152.5 mm | 202.5 mm |
+| Motor position | in front of the table, left end | beside the bed, under the right of the table |
+| Belt (HTD 5M, 15 mm, 24T to 24T) | 450 mm | 525 mm |
+| Centre distance | 165 mm | 202.5 mm |
 
 Differences from the FreeCAD parts:
 
@@ -52,6 +52,8 @@ Differences from the FreeCAD parts:
   to clear the table (X) and saddle (Y).
 - The doublers run out along the arms, to stiffen the longer reach.
 - The Y arm points the other way, to the right.
+- The Y sensor sits on the right of the Y screw, so the X motor can pass over the left of the
+  Y plate.
 - Each drive has a printed belt cover.
 
 ## Limit sensors
@@ -66,8 +68,7 @@ and each sensor trips a few millimetres earlier, depending on its real range on 
 | Y | -108 mm | -100 mm |
 
 So neither may trip within the modelled travel, which is a guess. Measure the range on
-iron and the real travel, then set the tips to suit. The X sensor does not protect against
-the column foot clash below.
+iron and the real travel, then set the tips to suit.
 
 The sensors are NJK-5002C: 12 x 32 mm body, 5 to 30 V DC, NPN, normally open, 110 cm cable.
 The listing gives a 0 to 10 mm range for magnetic material. There is one sensor per axis,
@@ -75,8 +76,10 @@ so the other end of each travel has none.
 
 Known limits:
 
-- **X travel:** the X motor meets the column foot at about X = +147 mm unless the table is
-  forward of about Y = -34 mm. The model's X slide still allows +200 mm.
+- **X motor over the Y plate:** with the table forward and near +X, the motor passes about
+  8 mm above the Y plate. Measure this on the machine before cutting.
+- **Why not behind the table:** there the motor meets the column foot at about X = +147 mm
+  unless the table is forward of about Y = -34 mm.
 - **Not checked:** plate stiffness, belt tension, and the real lengths of the motor shafts
   and screw ends. The pulley on the motor has 18 mm of shaft in it as modelled.
 

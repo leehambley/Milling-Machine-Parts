@@ -41,5 +41,8 @@ part "Y bearing doubler" {
   // M4 threads for the belt cover
   sketch cover_plan on xy { taps = repeat(circle(d: 3.3 mm), at: [[75 mm, -33.5 mm], [75 mm, 33.5 mm]]) }
   cover_taps = cut(cover_plan)
+  // Room for the Y sensor and its nut, with a socket on it
+  sketch sensor_plan on xy { relief = circle(d: 27 mm, center: [45 mm, 43 mm]) }
+  sensor_relief = cut(sensor_plan)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

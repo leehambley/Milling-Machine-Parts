@@ -5,7 +5,7 @@ part "X bearing doubler" {
   made by saw then machine
   or made by waterjet then machine
 
-  param belt = 425 mm in 350..600 mm "HTD 5M belt length"
+  param belt = 450 mm in 350..600 mm "HTD 5M belt length"
   param swing = 4 deg in 0..8 deg "Motor raised around the screw"
   param travel = 5 mm in 3..8 mm "Belt tension slot, each way"
   param flange = 86 mm in 80..90 mm "Motor flange size"
@@ -15,18 +15,20 @@ part "X bearing doubler" {
   let shoulder = centres - travel - flange / 2
   // why: runs out along the arm to just short of the motor, so belt pull bends 20 mm and not 10
   let reach = shoulder - 2 mm
+  // why: turns the bolt pattern so the arm points to the front of the table
+  let aim = 180 deg - swing
   let half = flange / 2 + 3 mm
   sketch plan on xy(10 mm) {
     mount = polygon([[-30 mm, -57.52 mm], [30 mm, -57.52 mm], [60 mm, -39.51 mm], [60 mm, -11.51 mm], [14.3 mm, 20.5 mm], [-14.3 mm, 20.5 mm], [-60 mm, -11.51 mm], [-60 mm, -39.51 mm]]) + circle(d: 50 mm)
     arm = polygon([[0, -25 mm], [65 mm, -half], [reach, -half], [reach, half], [65 mm, half], [0, 25 mm]])
-    outline = turn(mount, swing) + arm
+    outline = turn(mount, aim) + arm
   }
   layer = extrude(plan, thick)
   // Clearance for the mounting bolt heads, and the plain holes
   sketch bolt_plan on xy {
     heads = repeat(circle(d: 15 mm), at: [[-45 mm, -18.11 mm], [45 mm, -18.11 mm], [0, -48.11 mm]])
     plain = circle(d: 8 mm, center: [-35 mm, -42.75 mm])
-    all_holes = turn(heads, swing) + turn(plain, swing)
+    all_holes = turn(heads, aim) + turn(plain, aim)
   }
   head_holes = cut(bolt_plan)
   // Bearing seat carries on through this layer
