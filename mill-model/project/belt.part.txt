@@ -1,0 +1,13 @@
+partdown 3
+part "HTD 5M belt, 15 mm wide" {
+  material "Neoprene" (density: 1200 kg/m3)
+  color "#1b1c1e"
+  bought
+
+  // rough: a plain band without teeth
+  param belt = 425 mm in 350..600 mm "Belt length"
+  let centres = (belt - 24 * 5 mm) / 2
+  sketch plan on xy { band = slot(from: [0, 0], to: [centres, 0], width: 40.5 mm) - slot(from: [0, 0], to: [centres, 0], width: 37.1 mm) }
+  band = extrude(plan, 15 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

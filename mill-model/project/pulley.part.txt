@@ -1,0 +1,20 @@
+partdown 3
+part "HTD 5M 24 tooth pulley" {
+  material "6061-T6"
+  color "#a9adb2"
+  bought
+
+  // rough: drawn as a plain drum on the tooth tips, without teeth, clamp screws or key
+  param bore = 14 mm in 10..19 mm "Shaft bore"
+  param face = 17.5 mm in 16..22 mm "Width between flanges"
+  sketch drum_plan on xy { drum = circle(d: 37 mm) - circle(d: bore) }
+  drum = extrude(drum_plan, face, both: true)
+  // Flanges that keep the belt on
+  sketch rim_plan on xy { rim = circle(d: 43 mm) - circle(d: bore) }
+  outer_flange = extrude(rim_plan, 1.5 mm, from: face / 2)
+  inner_flange = extrude(rim_plan, 1.5 mm, from: -face / 2 - 1.5 mm)
+  // Clamping hub on one side
+  sketch hub_plan on xy { hub = circle(d: 28 mm) - circle(d: bore) }
+  hub = extrude(hub_plan, 10 mm, from: -face / 2 - 11.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

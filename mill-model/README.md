@@ -1,7 +1,7 @@
 # Mill model
 
 Reference model of the whole mill: stand, base, column, saddle, table, head,
-ATC spindle, screws and the X, Y and Z motors. 32 bodies, about 515 kg as modelled.
+ATC spindle, screws and the X, Y and Z motors.
 
 ![Four views of the mill](preview.png)
 
@@ -13,8 +13,8 @@ ATC spindle, screws and the X, Y and Z motors. 32 bodies, about 515 kg as modell
 
 Imported on 2026-12-26 from the
 ["Mill base and table" 3D Builds artifact](https://claude.ai/artifact/GZDvMb8nrjsXPUic2RTVpe)
-(private to its owner). The copies do not sync: after changing the source, export
-`mill.step` again.
+(private to its owner). The copies do not sync, and the belt drives below
+exist only here. After changing the source, export `mill.step` again.
 
 ## Coordinates
 
@@ -32,5 +32,34 @@ before making a part to fit it. The source marks these axis travels as guesses:
 | Y | -100 to 40 mm |
 | Z | -90 to 200 mm |
 
-The motors here are direct drive, on welded standoffs. The belt-drive motor mounts in
-`Milling Machine Parts.FCStd` are not in this model.
+## Belt drives (first pass)
+
+![X and Y belt drives with the covers and castings hidden](belt-drives.png)
+
+The X and Y motors hang on belt-drive plates in place of the welded standoffs. The bolt
+patterns, bearing seats and 10 mm + 10 mm plates follow `Milling Machine Parts.FCStd`.
+
+| | X | Y |
+| --- | --- | --- |
+| Motor position | behind the table, left end | beside the bed, under the right of the table |
+| Belt (HTD 5M, 15 mm, 24T to 24T) | 425 mm | 525 mm |
+| Centre distance | 152.5 mm | 202.5 mm |
+
+Differences from the FreeCAD parts:
+
+- The FreeCAD parts use a 350 mm belt at 115 mm centres. That is too short for the motors
+  to clear the table (X) and saddle (Y).
+- The doublers run out along the arms, to stiffen the longer reach.
+- The Y arm points the other way, to the right.
+- Each drive has a printed belt cover.
+
+Known limits:
+
+- **X travel:** the X motor meets the column foot at about X = +147 mm unless the table is
+  forward of about Y = -34 mm. The model's X slide still allows +200 mm.
+- **X limit sensor:** its bracket was on the old standoff, so it now has nothing to hold it.
+- **Not checked:** plate stiffness, belt tension, and the real lengths of the motor shafts
+  and screw ends. The pulley on the motor has 18 mm of shaft in it as modelled.
+
+`x_belt` and `y_belt` at the top of `project/main.asm.txt` set the belt lengths, and the
+plates, covers and motor positions follow.

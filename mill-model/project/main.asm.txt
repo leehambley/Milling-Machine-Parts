@@ -1,5 +1,7 @@
 partdown 3
 assembly "Mill base and table" {
+  param x_belt = 425 mm in 350..600 mm "X belt length"
+  param y_belt = 525 mm in 350..600 mm "Y belt length"
   use stand = part("stand.part")
   use bed = part("bed.part")
   use column = part("column.part")
@@ -11,12 +13,20 @@ assembly "Mill base and table" {
   use stop = part("stop_block.part")
   use yscrew = part("y_screw.part")
   use xscrew = part("x_screw.part")
-  use yoff = part("standoff.part")
-  use xoff = part("standoff.part")
-  use ycpl = part("coupling.part")
-  use xcpl = part("coupling.part")
   use ymotor = part("motor.part")
   use xmotor = part("motor.part")
+  use xplate = part("x_motor_plate.part", belt: x_belt)
+  use xdoubler = part("x_doubler.part", belt: x_belt)
+  use xpulley_s = part("pulley.part")
+  use xpulley_m = part("pulley.part")
+  use xbelt = part("belt.part", belt: x_belt)
+  use xcover = part("belt_cover.part", belt: x_belt)
+  use yplate = part("y_motor_plate.part", belt: y_belt)
+  use ydoubler = part("y_doubler.part", belt: y_belt)
+  use ypulley_s = part("pulley.part")
+  use ypulley_m = part("pulley.part")
+  use ybelt = part("belt.part", belt: y_belt)
+  use ycover = part("belt_cover.part", belt: y_belt)
   use sensor = part("sensor.part")
   use vise = part("vise.part")
   use clamp_l = part("clamp.part")
@@ -54,16 +64,24 @@ assembly "Mill base and table" {
   joint clamp_r_on = fixed(table.base, clamp_r.base, same_way: true)
   joint pad_on = fixed(table.base, pad.base, same_way: true)
 
+  // Belt drives: plate, doubler, motor, two pulleys, belt and cover on each axis
+  // why: Y motor lies beside the bed, under the right of the table; 525 mm belt clears the saddle
   frame y_drive = place(origin: [23.5 mm, -127 mm, -129 mm], z: [0, -1, 0], x: [1, 0, 0])
-  joint yoff_on = fixed(y_drive, yoff.base, same_way: true)
-  joint ycpl_on = fixed(y_drive, ycpl.base, same_way: true)
-  // why: motor face measured at y -234, turned 16 degrees as photographed
-  frame y_motor = place(origin: [23.5 mm, -234 mm, -129 mm], z: [0, -1, 0], x: [0.961, 0, -0.276])
-  joint ymotor_on = fixed(y_motor, ymotor.base, same_way: true)
-
-  joint xoff_on = fixed(table.x_drive, xoff.base, same_way: true)
-  joint xcpl_on = fixed(table.x_drive, xcpl.base, same_way: true)
-  joint xmotor_on = fixed(table.x_motor, xmotor.base, same_way: true)
+  joint yplate_on = fixed(y_drive, yplate.base, same_way: true)
+  // why: X motor lies behind the table at its left end; 425 mm belt clears the back edge
+  joint xplate_on = fixed(table.x_drive, xplate.base, same_way: true)
+  joint xdoubler_on = fixed(xplate.front, xdoubler.base, same_way: true)
+  joint xmotor_on = fixed(xplate.motor, xmotor.base, same_way: true)
+  joint xpulley_s_on = fixed(xplate.screw_pulley, xpulley_s.base, same_way: true)
+  joint xpulley_m_on = fixed(xplate.motor_pulley, xpulley_m.base, same_way: true)
+  joint xbelt_on = fixed(xplate.belt_plane, xbelt.base, same_way: true)
+  joint xcover_on = fixed(xplate.front, xcover.base, same_way: true)
+  joint ydoubler_on = fixed(yplate.front, ydoubler.base, same_way: true)
+  joint ymotor_on = fixed(yplate.motor, ymotor.base, same_way: true)
+  joint ypulley_s_on = fixed(yplate.screw_pulley, ypulley_s.base, same_way: true)
+  joint ypulley_m_on = fixed(yplate.motor_pulley, ypulley_m.base, same_way: true)
+  joint ybelt_on = fixed(yplate.belt_plane, ybelt.base, same_way: true)
+  joint ycover_on = fixed(yplate.front, ycover.base, same_way: true)
 
   joint zdrive_on = fixed(stand.base, zdrive.base, same_way: true)
   frame z_motor = place(origin: [196 mm, 342 mm, 315 mm], z: [1, 0, 0], x: [0, 1, 0])

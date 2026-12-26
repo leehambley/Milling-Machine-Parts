@@ -28,6 +28,5 @@ part "Table" {
   underside = cut(under_plan)
   frame x_way = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame x_drive = place(origin: [-length / 2, 102 mm, -62 mm], z: [-1, 0, 0], x: [0, 1, 0])
-  frame x_motor = place(origin: [-length / 2 - 107 mm, 102 mm, -62 mm], z: [-1, 0, 0], x: [0, 0.766, -0.643])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }
