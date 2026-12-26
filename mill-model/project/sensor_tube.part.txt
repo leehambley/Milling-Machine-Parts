@@ -1,0 +1,22 @@
+partdown 3
+part "X limit sensor tube" {
+  material "6061-T6"
+  color "#c6c8ca"
+  made by turn then drill then thread
+  or made by print, material "PETG"
+
+  // why: reaches in under the table, so the sensor trips before the X motor meets the column foot
+  param length = 82 mm in 40..110 mm "Tube length"
+  param od = 28 mm in 24..30 mm "Tube diameter"
+  sketch plan on xy { ring = circle(d: od) - circle(d: 10 mm) }
+  tube = extrude(plan, length)
+  // M12x1 thread for the sensor, drawn at full size
+  sketch seat_plan on xy(length) { seat = circle(d: 12 mm) }
+  sensor_seat = cut(seat_plan, depth: 40 mm)
+  // M4 threads for the two screws through the plate
+  sketch screw_plan on xy(12 mm) { taps = repeat(circle(d: 3.3 mm), at: [[-9.5 mm, 0], [9.5 mm, 0]]) }
+  screw_taps = cut(screw_plan, depth: 12 mm)
+  // why: tip stands 22 mm out of the tube, which trips at about X +140 mm
+  frame sensor = place(origin: [0, 0, length + 22 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

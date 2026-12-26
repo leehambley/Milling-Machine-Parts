@@ -18,7 +18,9 @@ part "X motor plate" {
   sketch plan on xy {
     mount = polygon([[-30 mm, -57.52 mm], [30 mm, -57.52 mm], [60 mm, -39.51 mm], [60 mm, -11.51 mm], [14.3 mm, 20.5 mm], [-14.3 mm, 20.5 mm], [-60 mm, -11.51 mm], [-60 mm, -39.51 mm]]) + circle(d: 50 mm)
     arm = polygon([[0, -25 mm], [65 mm, -half], [tip, -half], [tip, half], [65 mm, half], [0, 25 mm]])
-    outline = turn(mount, swing) + arm
+    // Lug that carries the X limit sensor tube, under the front of the table
+    lug = polygon([[-60 mm, -20 mm], [-94 mm, 18 mm], [-80 mm, 37.5 mm], [-28 mm, 20 mm]]) + circle(d: 30 mm, center: [-80 mm, 23 mm])
+    outline = turn(mount + lug, swing) + arm
   }
   plate = extrude(plan, thick)
   // Three M10 mounting bolts, and the plain holes the original plate has
@@ -49,6 +51,15 @@ part "X motor plate" {
   // M6 threads that hold the doubler to the arm
   sketch joint_plan on xy { taps = repeat(circle(d: 5 mm), at: [[centres - 60 mm, -34 mm], [centres - 60 mm, 34 mm]]) }
   doubler_taps = cut(joint_plan)
+  // Cable hole and two M4 screws for the sensor tube
+  sketch sensor_plan on xy {
+    holes = circle(d: 10 mm, center: [-80 mm, 23 mm]) + repeat(circle(d: 4.5 mm), at: [[-89.5 mm, 23 mm], [-70.5 mm, 23 mm]])
+    placed_holes = turn(holes, swing)
+  }
+  sensor_holes = cut(sensor_plan)
+  let sx = -80 mm * cos(swing) - 23 mm * sin(swing)
+  let sy = 23 mm * cos(swing) - 80 mm * sin(swing)
+  frame sensor_tube = place(origin: [sx, sy, 0], z: [0, 0, -1], x: [cos(swing), sin(swing), 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(swing), sin(swing), 0])
   frame front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame motor = place(origin: [centres, 0, 0], z: [0, 0, -1], x: [1, 0, 0])

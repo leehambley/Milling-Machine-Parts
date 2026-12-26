@@ -17,7 +17,9 @@ part "Y motor plate" {
   sketch plan on xy {
     mount = polygon([[-16.7 mm, -45 mm], [16.7 mm, -45 mm], [61 mm, -19.4 mm], [61 mm, 10.6 mm], [45 mm, 25 mm], [-45 mm, 25 mm], [-61 mm, 10.6 mm], [-61 mm, -19.4 mm]])
     arm = polygon([[0, -25 mm], [65 mm, -half], [tip, -half], [tip, half], [65 mm, half], [0, 25 mm]])
-    outline = mount + arm
+    // Lug that holds the Y limit sensor, pointing at the saddle front
+    lug = polygon([[-61 mm, 5 mm], [-59 mm, 40 mm], [-31 mm, 42 mm], [-18 mm, 20 mm]]) + circle(d: 28 mm, center: [-45 mm, 40 mm])
+    outline = mount + lug + arm
   }
   plate = extrude(plan, thick)
   // Three M10 mounting bolts, and the plain holes the original plate has
@@ -46,6 +48,11 @@ part "Y motor plate" {
   // M6 threads that hold the doubler to the arm
   sketch joint_plan on xy { taps = repeat(circle(d: 5 mm), at: [[centres - 60 mm, -34 mm], [centres - 60 mm, 34 mm]]) }
   doubler_taps = cut(joint_plan)
+  // Clearance hole for the M12 sensor, held by its own two nuts
+  sketch sensor_plan on xy { hole_m12 = circle(d: 12.5 mm, center: [-45 mm, 40 mm]) }
+  sensor_hole = cut(sensor_plan)
+  // why: tip 19 mm behind the plate leaves 5 mm to the magnet at the guessed end of Y travel
+  frame sensor = place(origin: [-45 mm, 40 mm, -19 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame motor = place(origin: [centres, 0, 0], z: [0, 0, -1], x: [1, 0, 0])

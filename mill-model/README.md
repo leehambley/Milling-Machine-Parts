@@ -14,7 +14,8 @@ ATC spindle, screws and the X, Y and Z motors.
 Imported on 2026-12-26 from the
 ["Mill base and table" 3D Builds artifact](https://claude.ai/artifact/GZDvMb8nrjsXPUic2RTVpe)
 (private to its owner). The copies do not sync, and the belt drives below
-exist only here. After changing the source, export `mill.step` again.
+are also in a second artifact,
+["Mill with belt drives"](https://claude.ai/artifact/XNLRNK1Qkbb8RbPC9iCKER). After changing the source, export `mill.step` again.
 
 ## Coordinates
 
@@ -53,11 +54,22 @@ Differences from the FreeCAD parts:
 - The Y arm points the other way, to the right.
 - Each drive has a printed belt cover.
 
+## Limit sensors
+
+The motor plates hold an M12 hall sensor each, in place of the sheet-metal bracket. Each
+sensor faces a 10 x 3 mm magnet glued to the saddle.
+
+- **X:** on a tube screwed to the plate, reaching in under the table. With a 10 mm sensing
+  range it trips at about X = +140 mm, before the motor meets the column foot.
+- **Y:** in a lug on the plate, facing the saddle front. It trips at about Y = -95 mm.
+
+The M12 size, 60 mm sensor length and 10 mm sensing range are assumptions. There is one
+sensor per axis, so the other end of each travel has none.
+
 Known limits:
 
 - **X travel:** the X motor meets the column foot at about X = +147 mm unless the table is
   forward of about Y = -34 mm. The model's X slide still allows +200 mm.
-- **X limit sensor:** its bracket was on the old standoff, so it now has nothing to hold it.
 - **Not checked:** plate stiffness, belt tension, and the real lengths of the motor shafts
   and screw ends. The pulley on the motor has 18 mm of shaft in it as modelled.
 
