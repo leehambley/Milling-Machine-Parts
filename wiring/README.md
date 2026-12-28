@@ -38,6 +38,19 @@ the board. TOOL is on its left.
 
 This assumes a 24 V DC coil. If the coil is 230 V, the same wires carry mains.
 
+## Pneumatics
+
+8 mm push-fit feed, ball valve, then a four-station manifold for mist, labyrinth seal and tool changer. The
+fourth station is spare or a taper blow: check. The solenoid valves are assumed to sit on the manifold.
+
+- The feed is probably unregulated. A filter-regulator after the ball valve is suggested, plus a separate
+  low-pressure regulator for the seal. No pressure figures were found for this spindle, so get them from
+  the manual or G-Penny.
+- On a 5/2 valve, port A has air with the coil on and port B with it off. **Never put tool release on
+  port B**: it would release the tool on every power cut.
+- Seal air on port B, with the coil unwired, flows whenever the ball valve is open.
+- A plain ball valve traps pressure downstream. Vent it before working on the tool changer.
+
 ## Spindle encoder
 
 The order and the listing found for the spindle mention no encoder.

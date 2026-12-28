@@ -16,6 +16,7 @@ Collected on 2026-12-28 from earlier chats, order emails and the owner. The 3D m
 | Emergency stop | none fitted | owner |
 | Pendant | XYZ switches and a handwheel, DSUB plug. Not connected | owner |
 | Homing | Z homes at the top, about 600 mm above the table | owner |
+| Air | 8 mm push-fit feed, ball valve, four-way manifold: mist, labyrinth seal, tool changer. Probably unregulated | owner |
 | Spindle seal | needs air while the spindle runs, through a solenoid and relay | owner |
 
 ## Bought, but not confirmed as fitted to the mill
@@ -33,6 +34,7 @@ Collected on 2026-12-28 from earlier chats, order emails and the owner. The 3D m
 - Which sensor is on which plug, and the sensor wire colours
 - Maximum spindle speed: the owner says 30,000 rpm, a G-Penny listing says 24,000 rpm at 800 Hz
 - Type of the spindle's tool sensors: the listing says PNP, which the FlexiHAL cannot take directly
+- Air pressures for tool release and seal, and what the manifold's fourth way does
 - Transformer kVA, fuses, and whether its output is tied to earth
 - Contactor type, coil voltage, and what it switches
 - Stepper drivers and their supply

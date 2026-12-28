@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Mill wiring</title>
-<meta name="claude:search" content="Interactive wiring diagram for a CNC milling machine, drawn as a node editor like React Flow or Blender. Drag parts, follow wires between power supplies, controller, sensors, relays and valves, and work through a step-by-step checklist for adding a touch probe.">
+<meta name="claude:search" content="Interactive wiring diagram for a CNC milling machine, drawn as a node editor like React Flow or Blender. Drag parts, follow wires and air lines between power supplies, controller, sensors, relays, valves and spindle, and work through a step-by-step checklist for adding a touch probe.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#d5d8d4,#1c1e1f);--dot:light-dark(#b4b9b3,#33373a);--card:light-dark(#fff,#2b2e30);--ink:light-dark(#17191a,#eceeed);--mut:light-dark(#50585a,#a9b1b1);--line:light-dark(#b9beb9,#454b4e);--bar:#22282a;--hot:#e8412c;
---mains:light-dark(#7a3f1d,#c98457);--pe:light-dark(#4c8a12,#9ccb3b);--v24:light-dark(#d02a1e,#ff6f61);--v12:light-dark(#c96a00,#ffa53d);--zero:light-dark(#1f5fbf,#6fa8ff);--sig:light-dark(#9a7a00,#f2d13c);--comms:light-dark(#7a3bb5,#c394f5);--motion:light-dark(#00797d,#3fc6c9);--motor:light-dark(#333a3c,#c6cdcd)}
+--mains:light-dark(#7a3f1d,#c98457);--pe:light-dark(#4c8a12,#9ccb3b);--v24:light-dark(#d02a1e,#ff6f61);--v12:light-dark(#c96a00,#ffa53d);--zero:light-dark(#1f5fbf,#6fa8ff);--sig:light-dark(#9a7a00,#f2d13c);--comms:light-dark(#7a3bb5,#c394f5);--motion:light-dark(#00797d,#3fc6c9);--motor:light-dark(#333a3c,#c6cdcd);--air:light-dark(#0b8fae,#8fe3f7)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,Arial,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 390px;overflow:hidden}
@@ -17,8 +17,8 @@ button{cursor:pointer;font-weight:500}button:disabled{opacity:.45;cursor:default
 #stage{position:relative;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(circle,var(--dot) 1.2px,transparent 1.4px) 0 0/22px 22px}
 #stage.pan{cursor:grabbing}#world{position:absolute;left:0;top:0;transform-origin:0 0;width:1px;height:1px}
 #world svg{position:absolute;left:0;top:0;overflow:visible;width:1px;height:1px}
-path{fill:none}.w{stroke-width:2.6;pointer-events:none}.w.chk{stroke-dasharray:9 6}.hit{stroke:transparent;stroke-width:15;cursor:pointer;pointer-events:stroke}
-.dim{opacity:.13}.on{stroke-width:5}
+path{fill:none}.w{stroke-width:2.6;pointer-events:none}.w.air{stroke-width:7;opacity:.8}.w.chk{stroke-dasharray:9 6}.hit{stroke:transparent;stroke-width:15;cursor:pointer;pointer-events:stroke}
+.dim,.w.dim{opacity:.13}.w.on{stroke-width:5}.w.air.on{stroke-width:9}
 text{font:600 14px Barlow,Arial,sans-serif;fill:var(--ink);stroke:var(--bg);stroke-width:5px;paint-order:stroke;text-anchor:middle;pointer-events:none}
 .node{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:7px;box-shadow:0 3px 8px #0003;cursor:move;user-select:none;-webkit-user-select:none;transition:opacity .15s}
 .node.sel{outline:3px solid var(--hot)}.node h3{margin:0;height:46px;padding:5px 10px;border-radius:6px 6px 0 0;color:#fff;font:600 16px/1.15 'Barlow Semi Condensed',Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -42,19 +42,19 @@ nav{display:flex;border-bottom:1px solid var(--line)}nav button{flex:1;border:0;
 </style></head><body>
 <header><h1>Mill wiring</h1>
 <input id="find" type="search" placeholder="Find a part" aria-label="Find a part">
-<select id="sys" aria-label="Show one system"><option value="">Everything</option><option value="mains">Mains and e-stop</option><option value="dc">24 V power</option><option value="input">Probe and sensors</option><option value="cool">Flood and mist</option><option value="air">Air and tool change</option><option value="spindle">Spindle</option><option value="motion">Axes</option><option value="comms">Controller and pendant</option><option value="chk">Still to check</option></select>
+<select id="sys" aria-label="Show one system"><option value="">Everything</option><option value="mains">Mains and e-stop</option><option value="dc">24 V power</option><option value="input">Probe and sensors</option><option value="cool">Flood and mist</option><option value="air">Pneumatics</option><option value="spindle">Spindle</option><option value="motion">Axes</option><option value="comms">Controller and pendant</option><option value="chk">Still to check</option></select>
 <button id="undo">Undo</button><button id="redo">Redo</button><button id="add">Add part</button><button id="copy">Copy changes</button></header>
 <main id="stage" aria-label="Wiring diagram. The Wires tab lists the same connections."><div id="world"><svg id="svg" aria-hidden="true"></svg><div id="nodes"></div></div>
-<div id="key">Dashed wire: check it on the machine. Drag from dot to dot to add a wire.</div>
+<div id="key">Dashed: check it on the machine. Thick: air. Drag from dot to dot to add a wire.</div>
 <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit">Fit all</button></div><div id="say" role="status"></div></main>
 <aside><nav role="tablist"><button role="tab" id="t-steps">Steps</button><button role="tab" id="t-wires">Wires</button><button role="tab" id="t-sel">Selected</button></nav><div id="body"></div></aside>
 <script src="data.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),HH=46,PH=22,W=230,KEY='mill-wiring-1';
-const KIND={mains:'Mains',pe:'Earth',v24:'24 V',v12:'12 V or 5 V',zero:'0 V or switched return',sig:'Signal',comms:'Data',motion:'Step and direction',motor:'Motor power'};
+const KIND={mains:'Mains',pe:'Earth',v24:'24 V',v12:'12 V or 5 V',zero:'0 V or switched return',sig:'Signal',comms:'Data',motion:'Step and direction',motor:'Motor power',air:'Compressed air'};
 const STAT={ok:'You told me, or it is in your order',doc:'From the FlexiHAL documents',chk:'Check it on the machine',new:'Proposed, to add'};
-const wo=a=>({a:a[0],b:a[1],k:a[2],l:a[3],st:a[4],n:a[5]}),fresh=()=>JSON.parse(JSON.stringify({n:NODES,w:WIRES.map(wo),done:[]}));
+const wo=a=>({a:a[0],b:a[1],k:a[2],l:a[3],st:a[4],n:a[5],...(a[6]?{y:a[6]}:{})}),fresh=()=>JSON.parse(JSON.stringify({n:NODES,w:WIRES.map(wo),done:[],v:VERSION}));
 const base=JSON.stringify(fresh());
 let S=fresh(),past=[],next=[],view={x:0,y:0,z:1},sel=null,tab='steps',step=6,foc=null,q='';
 const node=i=>S.n.find(n=>n.id===i),wd=n=>n.w||W,ht=n=>HH+14+PH*Math.max(n.L.length,n.R.length),split=e=>[e.slice(0,e.indexOf('.')),e.slice(e.indexOf('.')+1)];
@@ -62,12 +62,12 @@ function at(e){const[i,p]=split(e),n=node(i);if(!n)return;let k=n.L.findIndex(x=
 const mark=()=>{past.push(JSON.stringify(S));if(past.length>60)past.shift();next=[]};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 let sayT;const say=m=>{$('say').textContent=m;clearTimeout(sayT);sayT=setTimeout(()=>$('say').textContent='',4500)};
-function curve(a,b){const d=Math.max(45,Math.min(190,Math.abs(a.x-b.x)*.45+Math.abs(a.y-b.y)*.08));return`M${a.x} ${a.y}C${a.x+a.d*d} ${a.y} ${b.x+b.d*d} ${b.y} ${b.x} ${b.y}`}
+function curve(a,b,y){if(y)return`M${a.x} ${a.y}C${a.x+a.d*90} ${a.y} ${a.x+a.d*90} ${y} ${a.x} ${y}L${b.x} ${y}C${b.x+b.d*90} ${y} ${b.x+b.d*90} ${b.y} ${b.x} ${b.y}`;const d=Math.max(45,Math.min(190,Math.abs(a.x-b.x)*.45+Math.abs(a.y-b.y)*.08));return`M${a.x} ${a.y}C${a.x+a.d*d} ${a.y} ${b.x+b.d*d} ${b.y} ${b.x} ${b.y}`}
 function live(w){const[i]=split(w.a),[j]=split(w.b);if(sel?.w!=null)return S.w[sel.w]===w;if(sel?.n)return i===sel.n||j===sel.n;if(foc)return foc.w?foc.w.includes(i)||foc.w.includes(j):foc.n.includes(i)&&foc.n.includes(j);return null}
 function draw(){
  const lit=new Set,h=[],lab=[];
- S.w.forEach((w,i)=>{const a=at(w.a),b=at(w.b);if(!a||!b)return;const v=live(w),d=curve(a,b);if(v){lit.add(split(w.a)[0]);lit.add(split(w.b)[0]);if(w.l&&(sel||foc?.w))lab.push(`<text x="${(a.x+b.x)/2}" y="${(a.y+b.y)/2+5}">${esc(w.l)}</text>`)}
-  h.push(`<path class="w ${w.st==='chk'?'chk':''} ${v===false?'dim':v&&sel?'on':''}" style="stroke:var(--${w.k})" d="${d}"/><path class="hit" data-w="${i}" d="${d}"/>`)});
+ S.w.forEach((w,i)=>{const a=at(w.a),b=at(w.b);if(!a||!b)return;const v=live(w),d=curve(a,b,w.y);if(v){lit.add(split(w.a)[0]);lit.add(split(w.b)[0]);if(w.l&&(sel||foc?.w))lab.push(`<text x="${(a.x+b.x)/2}" y="${(w.y||(a.y+b.y)/2)+5}">${esc(w.l)}</text>`)}
+  h.push(`<path class="w ${w.k==='air'?'air':''} ${w.st==='chk'?'chk':''} ${v===false?'dim':v&&sel?'on':''}" style="stroke:var(--${w.k})" d="${d}"/><path class="hit" data-w="${i}" d="${d}"/>`)});
  $('svg').innerHTML=h.join('')+lab.join('');
  (foc?.n||[]).forEach(i=>lit.add(i));if(sel?.n)lit.add(sel.n);
  const any=sel||foc,col={};S.w.forEach(w=>{col[w.a]??=w.k;col[w.b]??=w.k});
@@ -82,13 +82,16 @@ function side(){
  for(const t of['steps','wires','sel'])$('t-'+t).setAttribute('aria-selected',tab===t);
  const B=$('body');
  if(tab==='steps')B.innerHTML=`<h2>Probe goes on the PROBE terminal</h2><p>0 V to G, signal to S, supply to V. Parts of this diagram are assumptions, marked Check. The steps are in working order.</p>`+STEPS.map((s,i)=>`<div class="step ${i===step?'open':''} ${S.done.includes(i)?'done':''}"><div><label><input type="checkbox" id="d${i}" data-d="${i}" ${S.done.includes(i)?'checked':''} aria-label="Done: ${esc(s.t)}"></label><button data-s="${i}" aria-expanded="${i===step}">${esc(s.t)}</button></div>${i===step?`${s.w?'<p class="warn">Can hurt you or the machine. Take this one slowly.</p>':''}<ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`).join('');
- else if(tab==='wires')B.innerHTML=`<h2>${S.w.length} wires</h2><p>${S.w.filter(w=>w.st==='chk').length} still need checking on the machine.</p>`+S.w.map(row).join('');
+ else if(tab==='wires')B.innerHTML=`<h2>${S.w.length} wires and air lines</h2><p>${S.w.filter(w=>w.st==='chk').length} still need checking on the machine.</p>`+S.w.map(row).join('');
  else if(sel?.w!=null&&S.w[sel.w]){const w=S.w[sel.w];B.innerHTML=`<h2>${esc(w.l||'Wire')}</h2><p>${esc(at(w.a)?.t)}<br>to ${esc(at(w.b)?.t)}</p><p>${esc(w.n)}</p><label class="f">Label or wire colour<input id="el" value="${esc(w.l)}"></label><label class="f">Carries<select id="ek">${opts(KIND,w.k)}</select></label><label class="f">How sure<select id="es">${opts(STAT,w.st)}</select></label><label class="f">Note<input id="en" value="${esc(w.n)}"></label><div class="acts"><button id="del">Delete wire</button></div>`}
  else if(sel?.n&&node(sel.n)){const n=node(sel.n);B.innerHTML=`<h2>${esc(n.t)}</h2><p>${esc(n.s)}</p><p>${esc(n.n)}</p><label class="f">Name<input id="nt" value="${esc(n.t)}"></label><label class="f">Model or detail<input id="ns" value="${esc(n.s)}"></label><label class="f">How sure<select id="nst">${opts(STAT,n.st)}</select></label><label class="f">Note<input id="nn" value="${esc(n.n)}"></label><div class="acts"><button id="del">Delete part</button></div><h2 style="margin-top:20px">Its wires</h2>`+S.w.map((w,i)=>split(w.a)[0]===n.id||split(w.b)[0]===n.id?row(w,i):'').join('')}
  else B.innerHTML='<h2>Nothing selected</h2><p>Tap a part or a wire to see what it is, how sure I am of it, and to correct it.</p>'+(JSON.stringify(S)!==base?'<div class="acts"><button id="reset">Put everything back</button></div>':'')}
 const all=()=>{draw();side()};
 function pick(s,t='sel'){sel=s;foc=null;tab=t;all();$('body').scrollTop=0}
 function go(i,scroll){step=i;tab='steps';sel=null;const s=STEPS[i];foc={n:s.f,w:s.focus};all();look(s.f,1.1);if(scroll)document.querySelector('.step.open')?.scrollIntoView({block:'nearest'})}
+function migrate(o){if((o.v||1)>=2)return o;const f=fresh();for(const n of o.n){const w=OLD_TEXT[n.id],m=f.n.find(x=>x.id===n.id);if(!w||!m)continue;n.L=m.L;n.R=m.R;for(const k in w)if(n[k]===w[k])n[k]=m[k]}
+ for(const n of f.n)if(!o.n.some(x=>x.id===n.id)&&f.w.some(w=>w.k==='air'&&(split(w.a)[0]===n.id||split(w.b)[0]===n.id))&&!OLD_TEXT[n.id])o.n.push(n);
+ o.w.push(...f.w.filter(w=>w.k==='air'));o.done=o.done.map(i=>i>=STEP_ADDED?i+1:i);o.v=2;return o}
 // canvas
 const st=$('stage'),pts=new Map;let drag=null,pinch=0;
 st.addEventListener('pointerdown',e=>{if(e.target.closest('#zoom'))return;pts.set(e.pointerId,[e.clientX,e.clientY]);st.setPointerCapture(e.pointerId);
@@ -126,7 +129,7 @@ $('copy').onclick=async()=>{const o=JSON.parse(base),key=w=>w.a+'>'+w.b,out={par
 addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();(e.shiftKey?$('redo'):$('undo')).click()}else if(e.key==='Escape'){sel=foc=null;all()}});
 let rw=0;const ro=new ResizeObserver(()=>{const w=st.clientWidth;if(rw&&Math.abs(w-rw)>40&&foc)look(foc.n,1.1);rw=w});ro.observe(st);
 const hot=window.claude?.hot;hot?.snapshot(()=>({S,step,view}));
-const start=d=>{let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o?.n&&o?.w&&o?.done)S=o;go(d?.step??6);if(d?.view){view=d.view;place()}};
+const start=d=>{let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}const was=o&&!o.v;if(o?.n&&o?.w&&o?.done)S=migrate(o);go(was&&d?.step>=STEP_ADDED?d.step+1:d?.step??6);if(d?.view){view=d.view;place()}};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script></body></html>
