@@ -22,7 +22,7 @@ Collected on 2026-12-28 from earlier chats, order emails and the owner. The 3D m
 
 ## Ball screws
 
-From the owner's drawing "CNC conversion MB4, ballscrews (2505)", number 0001, revision A. All three are
+From the owner's drawing ["CNC conversion MB4, ballscrews (2505)"](ballscrews-2505-drawing.png), number 0001, revision A. All three are
 2505: 25 mm diameter, 5 mm of travel per turn. Sizes in mm, listed from the driven end.
 The drawing does not name the axes: they are matched here by length.
 
