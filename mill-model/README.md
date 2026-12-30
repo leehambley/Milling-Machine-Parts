@@ -67,7 +67,7 @@ patterns and bearing seats follow `Milling Machine Parts.FCStd`. Each plate is o
 
 **Do not cut the bearing seats yet.** The X seat (32 mm, 13 mm deep, from the front) and Y seat
 (35 mm, 16 mm deep, from the machine side) are copied from the FreeCAD file, which says to
-measure them first. The bearing in the scan of the original Y plate looks like a 3202 size
+measure them first. The bearing in the scan of the original Y plate is marked 5202RS
 (15 x 35 x 15.9 mm). The X bearing, both screw ends and how the inner rings are clamped are
 still unknown.
 
