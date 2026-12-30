@@ -67,9 +67,9 @@ patterns and bearing seats follow `Milling Machine Parts.FCStd`. Each plate is o
 
 **Do not cut the bearing seats yet.** The X seat (32 mm, 13 mm deep, from the front) and Y seat
 (35 mm, 16 mm deep, from the machine side) are copied from the FreeCAD file, which says to
-measure them first. The bearing in the scan of the original Y plate is marked 5202RS
-(15 x 35 x 15.9 mm). The X bearing, both screw ends and how the inner rings are clamped are
-still unknown.
+measure them first. They do not fit the ball screw drawing, which gives 17 mm seats: the bearing
+in the original Y plate is a 5202RS (15 x 35 x 15.9 mm). See [`MILL-FACTS.md`](../MILL-FACTS.md)
+for the screw sizes. The 14 mm pulley bore and 25 mm screws in the model do match the drawing.
 
 | | X | Y |
 | --- | --- | --- |
@@ -111,8 +111,11 @@ Known limits:
   8 mm above the Y plate. Measure this on the machine before cutting.
 - **Why not behind the table:** there the motor meets the column foot at about X = +147 mm
   unless the table is forward of about Y = -34 mm.
-- **Not checked:** plate stiffness, belt tension, and the real lengths of the motor shafts
-  and screw ends. The pulley on the motor has 18 mm of shaft in it as modelled.
+- **Pulley position on the screw:** on the drawing the 14 mm end starts 59 mm (X) or 58 mm (Y) out from
+  the screw's shoulder and is 20 mm long. The modelled pulley sits 22 to 52.5 mm in front of the
+  plate's back face and is 30.5 mm long with its hub. Measure from the shoulder to the plate's mounting
+  face to see if it lands on the 14 mm end. Its clamping hub may need to face the machine.
+- **Not checked:** plate stiffness, belt tension, and the real lengths of the motor shafts. The pulley on the motor has 18 mm of shaft in it as modelled.
 
 `x_belt` and `y_belt` at the top of `project/main.asm.txt` set the belt lengths, and the
 plates, covers and motor positions follow.

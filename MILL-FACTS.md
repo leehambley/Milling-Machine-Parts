@@ -17,8 +17,22 @@ Collected on 2026-12-28 from earlier chats, order emails and the owner. The 3D m
 | Pendant | XYZ switches and a handwheel, DSUB plug. Not connected | owner |
 | Homing | Z homes at the top, about 600 mm above the table | owner |
 | Air | 8 mm push-fit feed, ball valve, four-way manifold: mist, labyrinth seal, tool changer. Probably unregulated | owner |
-| Y screw bearing | marked 5202RS: double row, 15 x 35 x 15.9 mm, so a 15 mm screw seat | scan of the original Y plate, stored in the FreeCAD file |
+| Y screw bearing | marked 5202RS: double row, 15 x 35 x 15.9 mm, bore too small for the 17 mm seat on the ball screw drawing | owner, scan of the original Y plate, stored in the FreeCAD file |
 | Spindle seal | needs air while the spindle runs, through a solenoid and relay | owner |
+
+## Ball screws
+
+From the owner's drawing "CNC conversion MB4, ballscrews (2505)", number 0001, revision A. All three are
+2505: 25 mm diameter, 5 mm of travel per turn. Sizes in mm, listed from the driven end.
+The drawing does not name the axes: they are matched here by length.
+
+| Axis | Overall | Pulley end | Locknut thread | Bearing seat | Screw | Other end |
+| --- | --- | --- | --- | --- | --- | --- |
+| X (likely) | 970 | 14 dia x 20 | M17x1 x 15 | 17 dia x 44 | 783 | 17 dia x 108 |
+| Y (likely) | 493 | 14 dia x 20 | M17x1 x 15 | 17 dia x 43 | 415 | plain, not turned down |
+| Z (likely) | 720 | 17 dia x 20 | M20x1 x 30 | 20 dia x 65 | 540 | 20 dia x 65 |
+
+The "Screw" lengths are worked out from the others.
 
 ## Bought, but not confirmed as fitted to the mill
 
@@ -32,8 +46,9 @@ Collected on 2026-12-28 from earlier chats, order emails and the owner. The 3D m
 
 ## Still open
 
-- Ball screws: thread diameter, X bearing seat, pulley ends and locknut threads. The X pocket (32 x 13 mm)
-  would suit a 3002 bearing with a 15 mm bore, but nobody has read its number
+- Which bearings carry the ball screws. The drawing gives 17 mm seats, but the 5202RS in the old Y plate has
+  a 15 mm bore, and the 32 mm X pocket fits no common 17 mm bearing. Measure the fitted screws
+- Whether the screws were made exactly to the drawing: it has no tolerances
 - Which sensor is on which plug, and the sensor wire colours
 - Maximum spindle speed: the owner says 30,000 rpm, a G-Penny listing says 24,000 rpm at 800 Hz
 - Type of the spindle's tool sensors: the listing says PNP, which the FlexiHAL cannot take directly
