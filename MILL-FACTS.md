@@ -46,9 +46,10 @@ The "Screw" lengths are worked out from the others.
 
 ## Still open
 
-- Which bearings carry the ball screws. The drawing gives 17 mm seats, but the 5202RS in the old Y plate has
-  a 15 mm bore, and the 32 mm X pocket fits no common 17 mm bearing. Measure the fitted screws
-- Whether the screws were made exactly to the drawing: it has no tolerances
+- How the ball screws sit in their bearings. The owner kept the original bearings, and is fairly sure the
+  screws were made to the drawing. But the Y bearing (5202RS) has a 15 mm bore and the drawing gives a
+  17 mm seat, so one of these is wrong. Measure the Y screw where the bearing sits
+- X bearing number: not read yet
 - Which sensor is on which plug, and the sensor wire colours
 - Maximum spindle speed: the owner says 30,000 rpm, a G-Penny listing says 24,000 rpm at 800 Hz
 - Type of the spindle's tool sensors: the listing says PNP, which the FlexiHAL cannot take directly

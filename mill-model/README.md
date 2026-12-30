@@ -67,8 +67,9 @@ patterns and bearing seats follow `Milling Machine Parts.FCStd`. Each plate is o
 
 **Do not cut the bearing seats yet.** The X seat (32 mm, 13 mm deep, from the front) and Y seat
 (35 mm, 16 mm deep, from the machine side) are copied from the FreeCAD file, which says to
-measure them first. They do not fit the ball screw drawing, which gives 17 mm seats: the bearing
-in the original Y plate is a 5202RS (15 x 35 x 15.9 mm). See [`MILL-FACTS.md`](../MILL-FACTS.md)
+measure them first. The owner kept the original bearings, so these pockets should suit them: the Y
+bearing is a 5202RS (15 x 35 x 15.9 mm). Its bore does not match the 17 mm seat on the ball screw
+drawing, so check the fit on the screw first. See [`MILL-FACTS.md`](../MILL-FACTS.md)
 for the screw sizes. The 14 mm pulley bore and 25 mm screws in the model do match the drawing.
 
 | | X | Y |
